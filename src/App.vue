@@ -27,8 +27,25 @@
 		</nav>
 	</header>
 	<main class="pt-15">
-		<section class="w-screen h-screen bg-cover bg-gray-200">
-			<h1 class="text-7xl text-blue-600">Hello ! I'm Zoe</h1>
+		<section class="relative w-full h-screen bg-cover bg-gray-200 flex justify-center">
+			<div class="container px-[20px] mx-auto h-full flex justify-center">
+				<h1 class="text-7xl text-blue-600 mt-60 text-center">Hello ! I'm Zoe</h1>
+				<!-- social media -->
+				<div class="absolute bottom-20 right-10 text-gray-600 body-font">
+					<span class="inline-flex sm:ml-auto sm:mt-0 mt-4 justify-center sm:justify-start">
+						<a class="ml-3 text-gray-500">
+							<svg fill="currentColor" stroke="currentColor" stroke-linecap="round"
+								stroke-linejoin="round" stroke-width="0" class="w-5 h-5" viewBox="0 0 24 24">
+								<path stroke="none"
+									d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z">
+								</path>
+								<circle cx="4" cy="4" r="2" stroke="none"></circle>
+							</svg>
+						</a>
+					</span>
+				</div>
+			</div>
+
 		</section>
 	</main>
 
