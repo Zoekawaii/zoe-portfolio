@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @font-face {
-  font-family: 'lower-pixel';
-  src: url('/fonts/lower-pixel.regular.otf') format('opentype');
+  font-family: 'departure-mono';
+  src: url('/fonts/DepartureMono-Regular.otf') format('opentype');
   font-weight: normal;
   font-style: normal;
 }
@@ -12,22 +12,29 @@
   font-weight: 400;
   color-scheme: light dark;
   color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  background-color: #ffffff;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  h1 {
-    font-family: 'lower-pixel', sans-serif;
+  h1,h2 {
+    font-family: 'departure-mono', sans-serif;
+    word-break: break-word;
   }
 }
 
 
-html, body {
+html {
   margin: 0;
   padding: 0;
   overflow-x: hidden;
-  min-height: 100vh;
+  overflow-y: auto;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: visible;
 }
 
 
@@ -35,15 +42,3 @@ html, body {
   text-align: center;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
-}

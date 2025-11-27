@@ -7,4 +7,9 @@ export default defineConfig({
   base: '/zoe-portfolio/',
   plugins: [vue(),
   tailwindcss()],
+  resolve: {
+    alias: {
+      '@': '/src',
+    },
+  },
 });
