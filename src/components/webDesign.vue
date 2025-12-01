@@ -21,18 +21,18 @@
             @pointercancel="onPointerUp"
           >
             <!-- Slides -->
-            <TransitionGroup name="fade" tag="div" class="relative">
-              <img
-                v-for="(slide, i) in slides"
-                :key="slide.id + '-' + (i === activeIndex)"
-                v-show="i === activeIndex"
-                :src="slide.src"
-                :alt="slide.title"
-                class="block w-full h-auto"
-                loading="lazy"
-                draggable="false"
-              />
-            </TransitionGroup>
+            <div class="relative w-full" style="min-height: 400px;">
+              <Transition name="fade" mode="out-in">
+                <img
+                  :key="slides[activeIndex].id"
+                  :src="slides[activeIndex].src"
+                  :alt="slides[activeIndex].title"
+                  class="block w-full h-auto"
+                  loading="lazy"
+                  draggable="false"
+                />
+              </Transition>
+            </div>
           </div>
 
           <!-- Prev / Next buttons -->
@@ -70,7 +70,7 @@
 
         <!-- Text -->
         <div class="md:col-span-1">
-          <div class="max-w-prose md:max-w-none">
+          <div class="max-w-prose md:max-w-none relative" style="min-height: 400px;">
             <Transition name="fade-up" mode="out-in">
               <div :key="slides[activeIndex].id">
                 <h2
@@ -86,6 +86,22 @@
                 <p class="mt-4 text-gray-700 text-start">
                   {{ slides[activeIndex].desc }}
                 </p>
+                
+                <!-- Project Details -->
+                <div class="mt-6 space-y-3 text-sm text-gray-600">
+                  <div>
+                    <span class="font-semibold text-gray-900">Role：</span>
+                    <span>{{ slides[activeIndex].role }}</span>
+                  </div>
+                  <div>
+                    <span class="font-semibold text-gray-900">Scope：</span>
+                    <span>{{ slides[activeIndex].scope }}</span>
+                  </div>
+                  <div>
+                    <span class="font-semibold text-gray-900">Year：</span>
+                    <span>{{ slides[activeIndex].year }}</span>
+                  </div>
+                </div>
               </div>
             </Transition>
           </div>
@@ -97,6 +113,10 @@
 
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from "vue";
+import gameUntamed25Img from "@/assets/images/Game untamed25_KV.jpg";
+import computex25Img from "@/assets/images/computex25_KV.jpg";
+import brandmonth25Img from "@/assets/images/brandmonth25_KV.jpg";
+import teamgroupecoforce24Img from "@/assets/images/teamgroupecoforce24_KV.jpg";
 
 let timer = null;
 // onMounted(() => { timer = setInterval(next, 5000) }) // 每 5 秒切換
@@ -107,24 +127,43 @@ onBeforeUnmount(() => {
 const slides = ref([
   {
     id: "s1",
-    src: "https://images.unsplash.com/photo-1731690415686-e68f78e2b5bd?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3",
+    src: gameUntamed25Img,
     title: "Teamgroup Australia Campaign",
     subtitle: "Vue-based Event Page",
     desc: "Vue-based Event PageVue-based Event PageVue-based Event PageVue-based Event Page",
+    role: "UI/UX, Visual, Front-End (Vue)",
+    scope: "Layout、GSAP ScrollTrigger、Confetti effect、API Integration",
+    year: "2024",
   },
   {
     id: "s2",
-    src: "https://images.unsplash.com/photo-1730910879809-0c2a9f2b58aa?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3",
-    title: "極簡工作桌：穩定與效率",
+    src: computex25Img,
+    title: "Teamgroup Computex 2025",
     subtitle: "Website",
     desc: "文字區塊自動對應切換，便於敘述不同賣點與情境。",
+    role: "UI/UX, Visual, Front-End (Vue)",
+    scope: "Layout、GSAP ScrollTrigger、Confetti effect、API Integration",
+    year: "2024",
   },
   {
     id: "s3",
-    src: "https://images.unsplash.com/photo-1721332141969-2002d8c6e1e3?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3",
-    title: "科技語彙的視覺節奏",
+    src: brandmonth25Img,
+    title: "Teamgroup Brand Month 2025",
     subtitle: "Website",
     desc: "支援鍵盤 ← →、滑動手勢與點點導航，提高可用性與轉換率。",
+    role: "UI/UX, Visual, Front-End (Vue)",
+    scope: "Layout、GSAP ScrollTrigger、Confetti effect、API Integration",
+    year: "2024",
+  },
+  {
+    id: "s4",
+    src: teamgroupecoforce24Img,
+    title: "Teamgroup ECO-FORCE 2024",
+    subtitle: "Vue-based Event Page",
+    desc: "ECO-FORCE 2024 活動視覺設計，以環保為核心概念，創造具有影響力的視覺傳達。",
+    role: "UI/UX, Visual, Front-End (Vue)",
+    scope: "Layout、GSAP ScrollTrigger、Confetti effect、API Integration",
+    year: "2024",
   },
 ]);
 
@@ -178,21 +217,20 @@ function handleKeydown(e) {
 /* 圖片淡入 */
 .fade-enter-active,
 .fade-leave-active {
-  transition: opacity 240ms ease;
+  transition: opacity 400ms ease;
 }
 .fade-enter-from,
 .fade-leave-to {
   opacity: 0;
 }
 
-/* 文字上浮淡入 */
+/* 文字淡入 */
 .fade-up-enter-active,
 .fade-up-leave-active {
-  transition: opacity 220ms ease, transform 220ms ease;
+  transition: opacity 300ms ease;
 }
 .fade-up-enter-from,
 .fade-up-leave-to {
   opacity: 0;
-  transform: translateY(6px);
 }
 </style>

@@ -1,5 +1,7 @@
 <script setup lang="ts">
   import WebDesign from "@/components/webDesign.vue";
+  import About from "@/components/about.vue";
+  import GraphicDesign from "@/components/graphicDesign.vue";
  </script>
 
 <template>
@@ -128,9 +130,7 @@
     </section>
   </main>
   <!-- About -->
-  <section class="max-w-[1320px] w-full mx-auto px-[20px] sm:px-[40px] mt-[50px]">
-	<h2 class="text-7xl text-blue-600 text-start">About</h2>
-  </section>
+  <About />
   <!-- Works -->
    <!-- Web Design/Development -->
   <section class="max-w-[1320px] w-full mx-auto px-[20px] sm:px-[40px] mt-[50px]">
@@ -138,8 +138,9 @@
 	<WebDesign />
   </section>
   <!-- Graphic Design -->
-  <section class="max-w-[1320px] w-full mx-auto px-[20px] sm:px-[40px] mt-[50px]">
-	<h2 class="text-7xl text-blue-600 text-start">Graphic Design</h2>
+  <section class="max-w-[1320px] w-full mx-auto px-[20px] sm:px-[40px] mt-[50px] mb-[100px]">
+	<h2 class="text-7xl text-blue-600 text-start mb-12">Graphic Design</h2>
+	<GraphicDesign />
   </section>
   <!-- about -->
 </template>
