@@ -1,15 +1,31 @@
 <template>
   <section>
     <div
-      class="mx-auto max-w-screen-xl py-8"
+      class="mx-auto max-w-screen-xl py-8 relative"
       @keydown.left.stop="handleKeydown"
       @keydown.right.stop="handleKeydown"
       tabindex="0"
       aria-label="Image & text carousel"
     >
       <div
-        class="grid grid-cols-1 gap-4 md:grid-cols-4 md:items-center md:gap-8"
+        class="grid grid-cols-1 gap-4 md:grid-cols-4 md:items-center md:gap-8 relative"
       >
+        <!-- Prev / Next buttons -->
+        <button
+          class="hidden md:flex absolute -left-12 top-1/2 -translate-y-1/2 rounded-full bg-black/40 text-white p-2 hover:bg-black/60 focus:outline-none z-10"
+          @click="prev"
+          aria-label="Previous slide"
+        >
+          ‹
+        </button>
+        <button
+          class="hidden md:flex absolute -right-12 top-1/2 -translate-y-1/2 rounded-full bg-black/40 text-white p-2 hover:bg-black/60 focus:outline-none z-10"
+          @click="next"
+          aria-label="Next slide"
+        >
+          ›
+        </button>
+
         <!-- Images -->
         <div class="relative md:col-span-3 select-none">
           <!-- Aspect ratio box -->
@@ -21,35 +37,17 @@
             @pointercancel="onPointerUp"
           >
             <!-- Slides -->
-            <div class="relative w-full" style="min-height: 400px;">
-              <Transition name="fade" mode="out-in">
-                <img
-                  :key="slides[activeIndex].id"
-                  :src="slides[activeIndex].src"
-                  :alt="slides[activeIndex].title"
-                  class="block w-full h-auto"
-                  loading="lazy"
-                  draggable="false"
-                />
-              </Transition>
-            </div>
+            <Transition name="fade" mode="out-in">
+              <img
+                :key="slides[activeIndex].id"
+                :src="slides[activeIndex].src"
+                :alt="slides[activeIndex].title"
+                class="block w-full h-auto"
+                loading="lazy"
+                draggable="false"
+              />
+            </Transition>
           </div>
-
-          <!-- Prev / Next buttons -->
-          <button
-            class="hidden md:flex absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-black/40 text-white p-2 hover:bg-black/60 focus:outline-none"
-            @click="prev"
-            aria-label="Previous slide"
-          >
-            ‹
-          </button>
-          <button
-            class="hidden md:flex absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-black/40 text-white p-2 hover:bg-black/60 focus:outline-none"
-            @click="next"
-            aria-label="Next slide"
-          >
-            ›
-          </button>
 
           <!-- Dots -->
           <div
@@ -70,7 +68,7 @@
 
         <!-- Text -->
         <div class="md:col-span-1">
-          <div class="max-w-prose md:max-w-none relative" style="min-height: 400px;">
+          <div class="max-w-prose md:max-w-none">
             <Transition name="fade-up" mode="out-in">
               <div :key="slides[activeIndex].id">
                 <h2
@@ -90,15 +88,21 @@
                 <!-- Project Details -->
                 <div class="mt-6 space-y-3 text-sm text-gray-600">
                   <div>
-                    <span class="font-semibold text-gray-900">Role：</span>
+                    <span class="font-semibold text-gray-900">
+                      {{ t("works.role") }}:
+                    </span>
                     <span>{{ slides[activeIndex].role }}</span>
                   </div>
                   <div>
-                    <span class="font-semibold text-gray-900">Scope：</span>
+                    <span class="font-semibold text-gray-900">
+                      {{ t("works.scope") }}:
+                    </span>
                     <span>{{ slides[activeIndex].scope }}</span>
                   </div>
                   <div>
-                    <span class="font-semibold text-gray-900">Year：</span>
+                    <span class="font-semibold text-gray-900">
+                      {{ t("works.year") }}:
+                    </span>
                     <span>{{ slides[activeIndex].year }}</span>
                   </div>
                 </div>
@@ -112,60 +116,55 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from "vue";
+import { computed, ref, onMounted, onBeforeUnmount } from "vue";
+import { useI18n } from "vue-i18n";
 import gameUntamed25Img from "@/assets/images/Game untamed25_KV.jpg";
 import computex25Img from "@/assets/images/computex25_KV.jpg";
 import brandmonth25Img from "@/assets/images/brandmonth25_KV.jpg";
 import teamgroupecoforce24Img from "@/assets/images/teamgroupecoforce24_KV.jpg";
 
+const { t } = useI18n();
 let timer = null;
 // onMounted(() => { timer = setInterval(next, 5000) }) // 每 5 秒切換
 onBeforeUnmount(() => {
   clearInterval(timer);
 });
 
-const slides = ref([
+const slideAssets = [
   {
     id: "s1",
+    i18nKey: "australia",
     src: gameUntamed25Img,
-    title: "Teamgroup Australia Campaign",
-    subtitle: "Vue-based Event Page",
-    desc: "Vue-based Event PageVue-based Event PageVue-based Event PageVue-based Event Page",
-    role: "UI/UX, Visual, Front-End (Vue)",
-    scope: "Layout、GSAP ScrollTrigger、Confetti effect、API Integration",
-    year: "2024",
   },
   {
     id: "s2",
+    i18nKey: "computex",
     src: computex25Img,
-    title: "Teamgroup Computex 2025",
-    subtitle: "Website",
-    desc: "文字區塊自動對應切換，便於敘述不同賣點與情境。",
-    role: "UI/UX, Visual, Front-End (Vue)",
-    scope: "Layout、GSAP ScrollTrigger、Confetti effect、API Integration",
-    year: "2024",
   },
   {
     id: "s3",
+    i18nKey: "brandMonth",
     src: brandmonth25Img,
-    title: "Teamgroup Brand Month 2025",
-    subtitle: "Website",
-    desc: "支援鍵盤 ← →、滑動手勢與點點導航，提高可用性與轉換率。",
-    role: "UI/UX, Visual, Front-End (Vue)",
-    scope: "Layout、GSAP ScrollTrigger、Confetti effect、API Integration",
-    year: "2024",
   },
   {
     id: "s4",
+    i18nKey: "ecoForce",
     src: teamgroupecoforce24Img,
-    title: "Teamgroup ECO-FORCE 2024",
-    subtitle: "Vue-based Event Page",
-    desc: "ECO-FORCE 2024 活動視覺設計，以環保為核心概念，創造具有影響力的視覺傳達。",
-    role: "UI/UX, Visual, Front-End (Vue)",
-    scope: "Layout、GSAP ScrollTrigger、Confetti effect、API Integration",
-    year: "2024",
   },
-]);
+];
+
+const slides = computed(() =>
+  slideAssets.map((slide) => ({
+    id: slide.id,
+    src: slide.src,
+    title: t(`works.webDesign.slides.${slide.i18nKey}.title`),
+    subtitle: t(`works.webDesign.slides.${slide.i18nKey}.subtitle`),
+    desc: t(`works.webDesign.slides.${slide.i18nKey}.desc`),
+    role: t(`works.webDesign.slides.${slide.i18nKey}.role`),
+    scope: t(`works.webDesign.slides.${slide.i18nKey}.scope`),
+    year: t(`works.webDesign.slides.${slide.i18nKey}.year`),
+  }))
+);
 
 const activeIndex = ref(0);
 

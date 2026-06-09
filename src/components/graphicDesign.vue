@@ -85,7 +85,7 @@
                 class="inline-flex items-center px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium mt-6"
                 @click="handleViewMore(seriesList[activeIndex].id)"
               >
-                查看更多
+                {{ t("works.viewMore") }}
                 <svg
                   class="ml-2 w-5 h-5"
                   fill="none"
@@ -125,7 +125,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 import gameUntamed25Img from '@/assets/images/Game untamed25_KV.jpg';
 import computex25Img from '@/assets/images/computex25_KV.jpg';
 import brandmonth25Img from '@/assets/images/brandmonth25_KV.jpg';
@@ -141,48 +142,46 @@ interface Series {
   thumbnails: string[];
 }
 
-const seriesList = ref<Series[]>([
+const { t } = useI18n();
+
+const seriesAssets = [
   {
     id: 'game-untamed',
-    name: 'Game Untamed 2025',
-    role: 'Visual Designer / Key Visual Creator',
-    highlight: '遊戲風格視覺設計，結合動態元素與品牌識別',
-    description:
-      '為 Game Untamed 2025 活動打造完整的視覺識別系統，包含主視覺設計、延伸素材與品牌應用。',
+    i18nKey: 'gameUntamed',
     mainImage: gameUntamed25Img,
     thumbnails: [gameUntamed25Img, gameUntamed25Img, gameUntamed25Img],
   },
   {
     id: 'computex',
-    name: 'Computex 2025',
-    role: 'Graphic Designer / Campaign Visual',
-    highlight: '科技感視覺設計，強化品牌專業形象',
-    description:
-      'Computex 2025 展會視覺設計，包含主視覺、展場應用與數位素材製作。',
+    i18nKey: 'computex',
     mainImage: computex25Img,
     thumbnails: [computex25Img, computex25Img, computex25Img],
   },
   {
     id: 'brand-month',
-    name: 'Brand Month 2025',
-    role: 'Visual Designer / Brand Identity',
-    highlight: '品牌月活動視覺統整，建立一致的視覺語彙',
-    description:
-      '品牌月活動的完整視覺規劃，從主視覺到各類延伸應用，確保品牌形象的一致性。',
+    i18nKey: 'brandMonth',
     mainImage: brandmonth25Img,
     thumbnails: [brandmonth25Img, brandmonth25Img, brandmonth25Img],
   },
   {
     id: 'eco-force',
-    name: 'ECO-FORCE 2024',
-    role: 'Graphic Designer / Campaign Creator',
-    highlight: '環保主題視覺設計，傳達永續理念',
-    description:
-      'ECO-FORCE 2024 活動視覺設計，以環保為核心概念，創造具有影響力的視覺傳達。',
+    i18nKey: 'ecoForce',
     mainImage: teamgroupecoforce24Img,
     thumbnails: [teamgroupecoforce24Img, teamgroupecoforce24Img, teamgroupecoforce24Img],
   },
-]);
+] as const;
+
+const seriesList = computed<Series[]>(() =>
+  seriesAssets.map((series) => ({
+    id: series.id,
+    name: t(`works.graphicDesign.series.${series.i18nKey}.name`),
+    role: t(`works.graphicDesign.series.${series.i18nKey}.role`),
+    highlight: t(`works.graphicDesign.series.${series.i18nKey}.highlight`),
+    description: t(`works.graphicDesign.series.${series.i18nKey}.description`),
+    mainImage: series.mainImage,
+    thumbnails: [...series.thumbnails],
+  }))
+);
 
 const activeIndex = ref(0);
 
