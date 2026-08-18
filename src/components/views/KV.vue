@@ -15,6 +15,8 @@ let smoothY = 0;
 let rafId = 0;
 let eyeTrackingEnabled = false;
 let blink: gsap.core.Timeline | undefined;
+let introPlayed = false;
+let smileyObserver: IntersectionObserver | undefined;
 
 function onMouseMove(e: MouseEvent) {
   if (!smileyRef.value || !eyeTrackingEnabled) return;
@@ -38,7 +40,10 @@ function tick() {
   rafId = requestAnimationFrame(tick);
 }
 
-onMounted(() => {
+function playIntro() {
+  if (introPlayed) return;
+  introPlayed = true;
+
   const intro = gsap.timeline();
   intro
     .to(".text", {
@@ -85,6 +90,27 @@ onMounted(() => {
           "+=0.25"
         );
     });
+}
+
+onMounted(() => {
+  // 桌機（lg 以上）笑臉一進場就看得到，載入即播放；
+  // 手機改成滑到笑臉時才觸發，避免動畫在看不到時被浪費。
+  const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
+  if (isDesktop || !("IntersectionObserver" in window) || !smileyRef.value) {
+    playIntro();
+  } else {
+    smileyObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          playIntro();
+          smileyObserver?.disconnect();
+          smileyObserver = undefined;
+        }
+      },
+      { threshold: 0.4 }
+    );
+    smileyObserver.observe(smileyRef.value);
+  }
 
   gsap.from(".kv-copy > *", {
     y: 28,
@@ -120,6 +146,7 @@ onBeforeUnmount(() => {
   window.removeEventListener("mousemove", onMouseMove);
   cancelAnimationFrame(rafId);
   blink?.kill();
+  smileyObserver?.disconnect();
   gsap.killTweensOf([".kv-copy > *", ".skill-chip", ".scroll-arrow"]);
 });
 </script>
@@ -222,7 +249,7 @@ onBeforeUnmount(() => {
         </h2></div>
         <div class="mt-0 flex items-center justify-center gap-5 text-gray-500">
           <a
-            href="https://www.linkedin.com/in/your-username"
+            href="https://www.linkedin.com/in/zixuan-yu-6642462a5"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
@@ -235,7 +262,7 @@ onBeforeUnmount(() => {
             </svg>
           </a>
           <a
-            href="https://github.com/your-username"
+            href="https://github.com/Zoekawaii"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
@@ -248,7 +275,7 @@ onBeforeUnmount(() => {
             </svg>
           </a>
           <a
-            href="https://www.behance.net/your-username"
+            href="https://www.behance.net/zoezozo"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Behance"
@@ -268,7 +295,7 @@ onBeforeUnmount(() => {
 
      
 
-      <!-- scroll down 像素箭頭 -->
+      <!-- scroll down -->
       <div
         class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-blue-600"
       >

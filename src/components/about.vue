@@ -1,27 +1,28 @@
 <template>
-  <section class="max-w-[1320px] w-full mx-auto px-[20px] sm:px-[40px]">
-    <h2 class="text-7xl text-blue-600 text-start mb-12">
+  <div class="max-w-[1320px] w-full mx-auto px-[20px] sm:px-[40px]">
+    <h2 class="text-4xl sm:text-5xl lg:text-7xl text-blue-600 text-start mb-12">
       {{ t("about.title") }}
     </h2>
 
-    <!-- 敘述：左圖右文 -->
-    <div class="flex flex-col lg:flex-row lg:items-center gap-12 lg:gap-20">
-      <!-- 頭像（像素風方形外框，呼應 KV 笑臉） -->
-      <div class="relative w-56 h-56 md:w-72 md:h-72 shrink-0 mx-auto lg:mx-0">
-        <div
-          class="absolute -inset-3 border-2 border-dashed border-blue-600/30"
-        ></div>
-        <div class="relative w-full h-full overflow-hidden border-4 border-blue-600">
+    <div
+      class="flex flex-col lg:flex-row lg:items-center gap-10 lg:gap-16"
+    >
+      <div
+        class="relative order-1 lg:order-2 w-56 h-56 md:w-72 md:h-72 shrink-0 mx-auto lg:mx-0"
+      >
+        <div class="pixel-frame relative w-full h-full bg-blue-600 p-1">
           <img
             :src="profileImage"
             alt="Profile Photo"
-            class="w-full h-full object-cover"
+            class="pixel-frame w-full h-full object-cover"
           />
         </div>
       </div>
 
       <!-- 個人敘述 -->
-      <div class="max-w-[640px]">
+      <div
+        class="order-2 lg:order-1 max-w-[640px] mx-auto lg:mx-0 lg:max-w-none lg:flex-1 text-center lg:text-left"
+      >
         <p class="text-2xl md:text-3xl font-semibold leading-snug text-gray-900">
           {{ t("about.intro.headline") }}
         </p>
@@ -30,9 +31,6 @@
         </p>
         <p class="mt-4 text-base md:text-lg leading-8 text-gray-700">
           {{ t("about.intro.body2") }}
-          <span class="font-semibold text-blue-600"
-            >{{ t("about.intro.emphasis") }}</span
-          >
         </p>
       </div>
     </div>
@@ -43,7 +41,7 @@
         {{ t("about.journeyTitle") }}
       </h3>
       <ol
-        class="relative ml-3 flex flex-col space-y-10 border-l-2 border-blue-600/30 lg:ml-0 lg:mt-3 lg:flex-row lg:space-y-0 lg:border-l-0 lg:border-t-2"
+        class="relative ml-3 flex flex-col-reverse gap-10 border-l-2 border-blue-600/30 lg:ml-0 lg:mt-3 lg:flex-row lg:gap-0 lg:border-l-0 lg:border-t-2"
       >
         <li
           v-for="item in timeline"
@@ -135,13 +133,13 @@
         </div>
       </div>
     </div>
-  </section>
+  </div>
 </template>
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
-import profileImg from "@/assets/vue.svg";
+import profileImg from "@/assets/images/me.webp";
 
 interface Tool {
   name: string;
@@ -182,18 +180,20 @@ const timeline = computed<TimelineItem[]>(() =>
 );
 
 const tools = ref<Tool[]>([
-  { name: "Photoshop", icon: "devicon-photoshop-plain" },
-  { name: "Illustrator", icon: "devicon-illustrator-plain" },
-  { name: "Figma", icon: "devicon-figma-plain" },
+  // 網頁 / 前端
   { name: "HTML5", icon: "devicon-html5-plain" },
   { name: "CSS3", icon: "devicon-css3-plain" },
   { name: "Tailwind", icon: "devicon-tailwindcss-plain" },
   { name: "JavaScript", icon: "devicon-javascript-plain" },
   { name: "TypeScript", icon: "devicon-typescript-plain" },
   { name: "Vue 3", icon: "devicon-vuejs-plain" },
+  { name: "GSAP", fallback: "GSAP" },
   { name: "Git", icon: "devicon-git-plain" },
   { name: "GitHub", icon: "devicon-github-original" },
-  { name: "GSAP", fallback: "GSAP" },
+  // 設計
+  { name: "Photoshop", icon: "devicon-photoshop-plain" },
+  { name: "Illustrator", icon: "devicon-illustrator-plain" },
+  { name: "Figma", icon: "devicon-figma-plain" },
 ]);
 
 const proficiencyConfig = [
@@ -201,18 +201,18 @@ const proficiencyConfig = [
     id: "proficient",
     dotClass: "bg-blue-600",
     itemIds: [
-      "visualDesign",
-      "photoshop",
-      "illustrator",
       "htmlCss",
       "tailwind",
       "responsive",
+      "visualDesign",
+      "photoshop",
+      "illustrator",
     ],
   },
   {
     id: "comfortable",
     dotClass: "bg-blue-600/60",
-    itemIds: ["vue", "gsap", "figma", "components"],
+    itemIds: ["vue", "gsap", "components", "figma"],
   },
   {
     id: "learning",

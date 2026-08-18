@@ -1,14 +1,12 @@
 <script setup lang="ts">
-  import { computed, ref } from "vue";
+  import { computed, nextTick, ref } from "vue";
   import { useI18n } from "vue-i18n";
+  import { useRoute, useRouter } from "vue-router";
   import { LOCALE_STORAGE_KEY } from "@/i18n";
-  import WebDesign from "@/components/webDesign.vue";
-  import About from "@/components/about.vue";
-  import GraphicDesign from "@/components/graphicDesign.vue";
-  import SideProject from "@/components/sideProject.vue";
-  import KV from "@/components/views/KV.vue";
 
-  const { locale } = useI18n();
+  const { t, locale } = useI18n();
+  const route = useRoute();
+  const router = useRouter();
 
   const languages = [
     { code: "en", label: "EN" },
@@ -24,36 +22,67 @@
     locale.value = code;
     localStorage.setItem(LOCALE_STORAGE_KEY, code);
     isLangDropdownOpen.value = false;
+    isMobileMenuOpen.value = false;
   }
 
   const isWorksDropdownOpen = ref(false);
+  let worksCloseTimer: ReturnType<typeof setTimeout> | null = null;
+
   function openWorksDropdown() {
+    if (worksCloseTimer) {
+      clearTimeout(worksCloseTimer);
+      worksCloseTimer = null;
+    }
     isWorksDropdownOpen.value = true;
   }
   function closeWorksDropdown() {
-    isWorksDropdownOpen.value = false;
-  }
-  function scrollToSection(sectionId: string) {
-    closeWorksDropdown();
-    const element = document.getElementById(sectionId);
-    if (element) {
-      const headerOffset = 80;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth",
-      });
-    }
+    if (worksCloseTimer) clearTimeout(worksCloseTimer);
+    worksCloseTimer = setTimeout(() => {
+      isWorksDropdownOpen.value = false;
+      worksCloseTimer = null;
+    }, 120);
   }
 
- </script>
+  const isMobileMenuOpen = ref(false);
+  function toggleMobileMenu() {
+    isMobileMenuOpen.value = !isMobileMenuOpen.value;
+  }
+  function closeMobileMenu() {
+    isMobileMenuOpen.value = false;
+  }
+
+  function scrollToElement(sectionId: string) {
+    const element = document.getElementById(sectionId);
+    if (!element) return;
+    const headerOffset = 80;
+    const offsetPosition =
+      element.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+    window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+  }
+
+  async function scrollToSection(sectionId: string) {
+    closeWorksDropdown();
+    closeMobileMenu();
+    if (route.name !== "home") {
+      await router.push({ name: "home" });
+      await nextTick();
+    }
+    scrollToElement(sectionId);
+  }
+</script>
 
 <template>
   <header>
-		<nav class="w-full fixed top-0 px-4 py-4 flex z-100 justify-between items-center bg-white">
-			<ul class="flex mx-auto items-center w-auto space-x-6">
-				<li><a class="text-sm text-gray-400 hover:text-blue-600 font-bold transition-colors" href="#">About</a></li>
+		<nav class="w-full fixed top-0 px-4 py-2.5 md:py-4 flex z-100 justify-between items-center bg-white">
+			<ul class="hidden md:flex mx-auto items-center w-auto space-x-6">
+				<li>
+					<button
+						class="text-sm text-blue-600 hover:text-blue-700 font-bold transition-colors"
+						@click="scrollToSection('about')"
+					>
+						About
+					</button>
+				</li>
 				<li class="text-gray-300">
 					<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor"
 						class="w-4 h-4 current-fill" viewBox="0 0 24 24">
@@ -67,7 +96,8 @@
 					@mouseleave="closeWorksDropdown"
 				>
 					<button
-						class="text-sm text-gray-400 hover:text-blue-600 font-bold flex items-center transition-colors"
+						type="button"
+						class="text-sm text-blue-600 hover:text-blue-700 font-bold flex items-center transition-colors"
 					>
 						Works
 						<svg
@@ -78,44 +108,44 @@
 							<polygon points="6,9 0,0 12,0" />
 						</svg>
 					</button>
-					<!-- Dropdown Menu -->
+					<!-- pt-2 橋接空隙，避免滑到選單途中就關閉 -->
 					<div
 						v-if="isWorksDropdownOpen"
-						class="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50"
+						class="absolute top-full left-0 pt-2 z-50"
 					>
-						<button
-							@click="scrollToSection('web-design')"
-							class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors"
+						<div
+							class="w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-2"
 						>
-							Web Design
-						</button>
-						<button
-							@click="scrollToSection('graphic-design')"
-							class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors"
-						>
-							Graphic Design
-						</button>
-						<button
-							@click="scrollToSection('side-project')"
-							class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors"
-						>
-							Side Project
-						</button>
+							<button
+								type="button"
+								@click="scrollToSection('web-design')"
+								class="w-full text-left px-4 py-2 text-sm text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition-colors"
+							>
+								Web Design
+							</button>
+							<button
+								type="button"
+								@click="scrollToSection('graphic-design')"
+								class="w-full text-left px-4 py-2 text-sm text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition-colors"
+							>
+								Graphic Design
+							</button>
+							<div class="my-1 border-t border-gray-100"></div>
+							<router-link
+								to="/works"
+								@click="closeWorksDropdown"
+								class="block w-full px-4 py-2 text-left text-sm font-semibold text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition-colors"
+							>
+								{{ t("works.viewAll") }}
+							</router-link>
+						</div>
 					</div>
 				</li>
-				<li class="text-gray-300">
-					<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor"
-						class="w-4 h-4 current-fill" viewBox="0 0 24 24">
-						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-							d="M12 5v0m0 7v0m0 7v0m0-13a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
-					</svg>
-				</li>
-				<li><a class="text-sm text-gray-400 hover:text-blue-600 font-bold transition-colors" href="#">Contact</a></li>
 			</ul>
 
-			<!-- 語言選單 -->
+			<!-- 語言選單（桌機） -->
 			<div
-				class="absolute right-4 top-1/2 -translate-y-1/2"
+				class="hidden md:block absolute right-4 top-1/2 -translate-y-1/2"
 				@mouseenter="isLangDropdownOpen = true"
 				@mouseleave="isLangDropdownOpen = false"
 			>
@@ -165,34 +195,119 @@
 					</div>
 				</div>
 			</div>
+
+			<!-- 手機右側：語言切換 + 漢堡鈕 -->
+			<div class="md:hidden ml-auto flex items-center gap-1">
+				<div class="flex items-center text-xs font-bold">
+					<button
+						v-for="lang in languages"
+						:key="lang.code"
+						@click="selectLanguage(lang.code)"
+						class="px-2 py-1 transition-colors"
+						:class="
+							locale === lang.code
+								? 'text-blue-600'
+								: 'text-gray-400 hover:text-blue-600'
+						"
+					>
+						{{ lang.label }}
+					</button>
+				</div>
+				<button
+					class="p-1.5 text-gray-500 hover:text-blue-600 transition-colors"
+					:aria-expanded="isMobileMenuOpen"
+					aria-label="Menu"
+					@click="toggleMobileMenu"
+				>
+					<svg
+						v-if="!isMobileMenuOpen"
+						class="h-6 w-6"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						viewBox="0 0 24 24"
+					>
+						<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+					</svg>
+					<svg
+						v-else
+						class="h-6 w-6"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						viewBox="0 0 24 24"
+					>
+						<path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18" />
+					</svg>
+				</button>
+			</div>
+
+			<!-- 手機下拉選單 -->
+			<div
+				v-if="isMobileMenuOpen"
+				class="md:hidden absolute top-full left-0 w-full bg-white border-t border-gray-100 shadow-lg"
+			>
+				<div class="flex flex-col py-2">
+					<button
+						class="px-5 py-3 text-center text-sm font-bold text-blue-600 hover:bg-gray-100 transition-colors"
+						@click="scrollToSection('about')"
+					>
+						About
+					</button>
+
+					<p class="px-5 pt-3 pb-1 text-center text-sm font-bold text-blue-600">
+						Works
+					</p>
+					<button
+						class="px-5 py-2.5 text-center text-sm text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition-colors"
+						@click="scrollToSection('web-design')"
+					>
+						Web Design
+					</button>
+					<button
+						class="px-5 py-2.5 text-center text-sm text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition-colors"
+						@click="scrollToSection('graphic-design')"
+					>
+						Graphic Design
+					</button>
+					<router-link
+						to="/works"
+						class="px-5 py-2.5 text-center text-sm font-semibold text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition-colors"
+						@click="closeMobileMenu"
+					>
+						{{ t("works.viewAll") }}
+					</router-link>
+				</div>
+			</div>
 		</nav>
 	</header>
-  <main>
-    <section
-    >
-      <KV />
-    </section>
-  </main>
-  <!-- About -->
-  <div class="min-h-screen flex items-center py-24">
-	<About />
-  </div>
-  <!-- Works -->
-   <!-- Web Design/Development -->
-  <section id="web-design" class="h-screen max-w-[1320px] w-full mx-auto px-[20px] sm:px-[40px] flex flex-col justify-center">
-	<h2 class="text-7xl text-blue-600 text-start mb-8">Web Design/Development</h2>
-	<WebDesign />
-  </section>
-  <!-- Graphic Design -->
-  <section id="graphic-design" class="h-screen max-w-[1320px] w-full mx-auto px-[20px] sm:px-[40px] flex flex-col justify-center">
-	<h2 class="text-7xl text-blue-600 text-start mb-12">Graphic Design</h2>
-	<GraphicDesign />
-  </section>
-  <!-- Side Project -->
-  <div id="side-project" class="h-screen flex items-center">
-	<SideProject />
-  </div>
+
+  <router-view v-slot="{ Component, route }">
+    <Transition name="page" mode="out-in">
+      <component :is="Component" :key="route.path" />
+    </Transition>
+  </router-view>
+
+  <footer class="border-t border-gray-100 py-8">
+    <p class="text-xs text-gray-400">{{ t("footer.copyright") }}</p>
+  </footer>
 </template>
 
-<style scoped>
+<style>
+.page-enter-active,
+.page-leave-active {
+  transition:
+    opacity 320ms ease,
+    transform 320ms ease;
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
 </style>

@@ -118,10 +118,10 @@
 <script setup>
 import { computed, ref, onMounted, onBeforeUnmount } from "vue";
 import { useI18n } from "vue-i18n";
-import gameUntamed25Img from "@/assets/images/Game untamed25_KV.jpg";
-import computex25Img from "@/assets/images/computex25_KV.jpg";
-import brandmonth25Img from "@/assets/images/brandmonth25_KV.jpg";
-import teamgroupecoforce24Img from "@/assets/images/teamgroupecoforce24_KV.jpg";
+import gameUntamed25Img from "@/assets/images/Game untamed25_KV.webp";
+import computex25Img from "@/assets/images/computex25_KV.webp";
+import brandmonth25Img from "@/assets/images/brandmonth25_KV.webp";
+import teamgroupecoforce24Img from "@/assets/images/teamgroupecoforce24_KV.webp";
 
 const { t } = useI18n();
 let timer = null;
@@ -189,7 +189,7 @@ function onPointerDown(e) {
 function onPointerMove(e) {
   if (!isSwiping || startX === null) return;
   const delta = e.clientX - startX;
-  // 你也可以做位移視覺，但此處只在放開時計算方向
+
 }
 function onPointerUp(e) {
   if (!isSwiping || startX === null) return;

@@ -3,24 +3,24 @@ export default {
     eyebrow: "PORTFOLIO / 2026",
     titleLine1: "ZOE",
     titleLine2: "YOU",
-    headline: "Front-End Developer & Designer crafting playful digital experiences.",
-    intro: "From design to development, I bring every idea to life.",
+    headline:
+      "Front-end first, with a design mindset — building clear, usable, interactive interfaces.",
+    intro: "From design to development, I turn ideas into something that actually ships.",
     skills: {
-      frontend: "Front-End Developer",
+      frontend: "Front-End Development",
       motion: "Motion & Interaction",
-      designer: "Designer (Branding & Visual)",
+      designer: "Visual Design",
     },
     scroll: "SCROLL",
   },
   about: {
     title: "About",
     intro: {
-      headline: 'I\'m someone who loves tying "looks good" and "actually works" together.',
+      headline: "I like turning design into something people can actually use.",
       body1:
-        "I come from a design background, but I wasn't satisfied with just handing off mockups — so I learned to build them into interactive interfaces myself. To me, a design's value isn't only in how it looks, but in the moment it gets used.",
+        "I come from a design background, but I wasn't satisfied with just handing off mockups — so I started building them into interactive interfaces myself. For me, front-end isn't only about recreating a design. It's about turning an idea into something people can actually click, use, and interact with.",
       body2:
-        "From visual and UI to front-end markup and animation, I like to take an idea all the way to launch —",
-      emphasis: "from design to development, you only need one person.",
+        "From UI to front-end development and interaction, I enjoy being part of the process from screen to implementation — and the satisfaction of getting the details right, one piece at a time.",
     },
     journeyTitle: "Journey",
     skillsTitle: "Skills / Expertise",
@@ -29,31 +29,31 @@ export default {
     timeline: {
       education: {
         period: "2018/9 – 2022/6",
-        title: "BA in Digital Multimedia Design",
+        title: "Department of Digital Multimedia Arts",
         org: "Shih Hsin University",
         description:
-          "Majored in Digital Multimedia Design, building a foundation in visual, design, and multimedia.",
+          "Majored in Department of Digital Multimedia Arts, building a foundation in visual, design, and multimedia.",
       },
       shinkong: {
         period: "2023/5 – 2024/2",
         title: "Marketing Planner",
         org: "Shin Kong Mitsukoshi",
         description:
-          "Planned and executed marketing campaigns, sharpening my sense for brand and audience communication.",
+          "Handled campaign marketing, social media, and data analysis, gaining practical experience in brand communication and digital marketing.",
       },
       zhuoyue: {
         period: "2024/2 – 2024/5",
         title: "Digital Marketing Planner",
         org: "AsiaRF",
         description:
-          "Ran digital marketing and online asset planning, getting closer to the digital content production flow.",
+          "Worked on websites, SEO, GA4, and digital marketing, building digital product experience through web content and data analysis.",
       },
       teamgroup: {
         period: "2024/8 – Present",
         title: "Web Developer / Visual Designer",
         org: "TEAMGROUP Inc.",
         description:
-          "Combine visual design with front-end development, handling everything from mockups to live web implementation.",
+          "Combine visual design with Vue.js front-end development, taking part in the full web process from UI design to implementation.",
       },
     },
     proficiency: {
@@ -89,76 +89,117 @@ export default {
   },
   works: {
     viewMore: "View More",
+    viewAll: "View All Works",
+    viewLive: "View Live",
+    viewDetail: "View Details",
+    briefsTitle: "Project Briefs",
+    briefsIntro:
+      "A breakdown of each web project's role, tech, and highlights — so you can quickly see what I actually built.",
+    labels: {
+      role: "My Role",
+      tech: "Tech Stack",
+      highlight: "API / Interaction Highlights",
+    },
+    allTitle: "All Works",
+    showAll: "Show all",
+    backHome: "Back to Home",
+    filterAll: "All",
+    category: {
+      web: "Web Design",
+      graphic: "Graphic Design",
+    },
+    graphic: {
+      count: "{n} works",
+      emptyFolder: "No images yet",
+      backToFolders: "Back to folders",
+      notFound: "Folder not found",
+      folders: {
+        channelPromo: "Channel Promo",
+        socialAds: "Social Ads",
+        ecommerce: "E-commerce",
+        greetingCards: "Greeting Cards",
+        pressRelease: "Press / Tech Articles",
+      },
+    },
     role: "Role",
     scope: "Scope",
     year: "Year",
     webDesign: {
       slides: {
         australia: {
-          title: "Teamgroup Australia Campaign",
-          subtitle: "Vue-based Event Page",
-          desc: "Vue-based event page for a regional campaign, combining responsive layout, animation, and interactive effects.",
-          role: "UI/UX, Visual, Front-End (Vue)",
-          scope: "Layout, GSAP ScrollTrigger, Confetti effect, API Integration",
-          year: "2024",
+          title: "Game Untamed 2025",
+          subtitle: "Vue 3 Campaign Page",
+          desc: "An Australia channel promo page that guides users through the campaign flow and submission.",
+          role: "Front-end development, visual & interaction design",
+          highlight:
+            "Integrated Google Apps Script API for form submit and image upload, with sending / success / error states",
+          year: "2025",
         },
         computex: {
-          title: "Teamgroup Computex 2025",
-          subtitle: "Website",
-          desc: "Text blocks switch in sync with the slides, making it easy to present different selling points and scenarios.",
-          role: "UI/UX, Visual, Front-End (Vue)",
-          scope: "Layout, GSAP ScrollTrigger, Confetti effect, API Integration",
-          year: "2024",
+          title: "Computex 2025",
+          subtitle: "Computex Product Page",
+          desc: "A COMPUTEX 2025 product page for quickly presenting new-release selling points and event information.",
+          role: "Front-end development, visual & interaction design",
+          highlight:
+            "Five floating product hotspots on the KV jump to matching product details; product visuals and copy stay in sync with the active state",
+          year: "2025",
         },
         brandMonth: {
-          title: "Teamgroup Brand Month 2025",
-          subtitle: "Website",
-          desc: "Supports keyboard ← →, swipe gestures, and dot navigation to improve usability and conversion.",
-          role: "UI/UX, Visual, Front-End (Vue)",
-          scope: "Layout, GSAP ScrollTrigger, Confetti effect, API Integration",
-          year: "2024",
+          title: "Brand Month 2025",
+          subtitle: "Brand Month Campaign Page",
+          desc: "A Taiwan retail Brand Month page that organizes offers and rules so customers can quickly see how to join.",
+          role: "Front-end development, visual & interaction design",
+          highlight: "GSAP scroll animation, with ScrollTrigger controlling animation progress",
+          year: "2025",
         },
         ecoForce: {
-          title: "Teamgroup ECO-FORCE 2024",
-          subtitle: "Vue-based Event Page",
-          desc: "Campaign visual design for ECO-FORCE 2024, built around sustainability to create impactful visual communication.",
-          role: "UI/UX, Visual, Front-End (Vue)",
-          scope: "Layout, GSAP ScrollTrigger, Confetti effect, API Integration",
+          title: "ECO-FORCE 2024",
+          subtitle: "Eco Campaign Page",
+          desc: "A Philippines eco-product promo page introducing the ECO lineup and guiding customers to upload purchase proof for the raffle.",
+          role: "Front-end development, visual design",
+          highlight:
+            "Responsive layout from mobile to desktop, keeping campaign information clear and readable on every device",
           year: "2024",
+        },
+        unlockthenexttier: {
+          title: "Unlock the Next Tier 2026",
+          subtitle: "Survey × Spin-to-Win Page",
+          desc: "An Australia gaming/creator promo page that leads users from product discovery to survey completion and a spin-wheel draw.",
+          role: "Front-end development, visual & interaction design",
+          highlight:
+            "Integrated Apps Script to record survey answers and personal details; wrote prize results back after the draw, with Cloudflare Turnstile bot verification",
+          year: "2026",
+        },
+        upgradeSeason2026: {
+          title: "Upgrade Season 2026",
+          subtitle: "Serial Registration Page",
+          desc: "A Vietnam Upgrade Season page for customers to register purchase serial numbers and invoices for the lucky draw.",
+          role: "Front-end development, visual & interaction design",
+          highlight:
+            "Multi-serial registration with invoice upload, required-field validation, and submit-state feedback",
+          year: "2026",
+        },
+        brandmonth26: {
+          title: "Brand Month 2026",
+          subtitle: "Brand Month Campaign Page",
+          desc: "A Taiwan retail Brand Month page that organizes offers and rules so customers can quickly see how to join.",
+          role: "Front-end development, visual design",
+          highlight:
+            "Structured information hierarchy so gift conditions and channel details are easier to read",
+          year: "2026",
         },
       },
     },
-    graphicDesign: {
-      series: {
-        gameUntamed: {
-          name: "Game Untamed 2025",
-          role: "Visual Designer / Key Visual Creator",
-          highlight: "Game-style visual design blending motion and brand identity",
-          description:
-            "Built a complete visual identity system for Game Untamed 2025, including key visuals, extended assets, and brand applications.",
-        },
-        computex: {
-          name: "Computex 2025",
-          role: "Graphic Designer / Campaign Visual",
-          highlight: "Tech-forward visuals reinforcing a professional brand image",
-          description:
-            "Exhibition visual design for Computex 2025, covering key visuals, on-site applications, and digital asset production.",
-        },
-        brandMonth: {
-          name: "Brand Month 2025",
-          role: "Visual Designer / Brand Identity",
-          highlight: "Unified Brand Month visuals with a consistent visual language",
-          description:
-            "Complete visual planning for the Brand Month campaign, from key visuals to various extended applications, ensuring brand consistency.",
-        },
-        ecoForce: {
-          name: "ECO-FORCE 2024",
-          role: "Graphic Designer / Campaign Creator",
-          highlight: "Eco-themed visual design communicating sustainability",
-          description:
-            "Campaign visual design for ECO-FORCE 2024, built around sustainability as the core concept to create impactful visual communication.",
-        },
-      },
-    },
+  },
+  github: {
+    intro: "Recent projects on my GitHub, fetched live via the GitHub API.",
+    loading: "Loading…",
+    error: "Couldn't load GitHub projects right now. Please try again later.",
+    empty: "No projects to show yet.",
+    noDescription: "(No description yet)",
+    viewProfile: "View GitHub Profile",
+  },
+  footer: {
+    copyright: "© 2026 Zoe. All rights reserved.",
   },
 };
