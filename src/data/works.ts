@@ -1,10 +1,10 @@
-import gameUntamed25Img from "@/assets/images/Game untamed25_KV.webp";
-import computex25Img from "@/assets/images/computex25_KV.webp";
-import brandmonth25Img from "@/assets/images/brandmonth25_KV.webp";
-import teamgroupecoforce24Img from "@/assets/images/teamgroupecoforce24_KV.webp";
-import unlockthenexttierImg from "@/assets/images/unlockthenexttier_KV.webp";
-import brandmonth26Img from "@/assets/images/brandmonth26_KV.webp";
-import upgradeSeason26Img from "@/assets/images/UpgradeSeason26_KV.webp";
+import gameUntamed25Img from "@/assets/images/Game untamed25_KV.webp?w=720&quality=70";
+import computex25Img from "@/assets/images/computex25_KV.webp?w=720&quality=70";
+import brandmonth25Img from "@/assets/images/brandmonth25_KV.webp?w=720&quality=70";
+import teamgroupecoforce24Img from "@/assets/images/teamgroupecoforce24_KV.webp?w=720&quality=70";
+import unlockthenexttierImg from "@/assets/images/unlockthenexttier_KV.webp?w=720&quality=70";
+import brandmonth26Img from "@/assets/images/brandmonth26_KV.webp?w=720&quality=70";
+import upgradeSeason26Img from "@/assets/images/UpgradeSeason26_KV.webp?w=720&quality=70";
 
 /**
  * 彈窗用的完整網頁長截圖。

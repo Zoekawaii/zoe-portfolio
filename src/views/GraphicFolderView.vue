@@ -37,7 +37,7 @@
           class="columns-1 sm:columns-2 lg:columns-3 gap-4 sm:gap-6"
         >
           <button
-            v-for="(src, index) in images"
+            v-for="(src, index) in thumbs"
             :key="src"
             type="button"
             class="gallery-item mb-4 sm:mb-6 block w-full break-inside-avoid overflow-hidden border-2 border-transparent transition-colors hover:border-blue-600 cursor-pointer"
@@ -60,10 +60,10 @@
       :src="activeSrc"
       :alt="folder ? t(folder.titleKey) : ''"
       :has-prev="activeIndex > 0"
-      :has-next="activeIndex < images.length - 1"
+      :has-next="activeIndex < thumbs.length - 1"
       @close="activeIndex = -1"
       @prev="activeIndex = Math.max(0, activeIndex - 1)"
-      @next="activeIndex = Math.min(images.length - 1, activeIndex + 1)"
+      @next="activeIndex = Math.min(thumbs.length - 1, activeIndex + 1)"
     />
   </main>
 </template>
@@ -76,7 +76,8 @@ import PixelDecor from "@/components/PixelDecor.vue";
 import ImageLightbox from "@/components/ImageLightbox.vue";
 import {
   getGraphicFolder,
-  loadFolderImages,
+  loadFolderImageFull,
+  loadFolderThumbs,
 } from "@/data/graphicFolders";
 
 const { t } = useI18n();
@@ -86,23 +87,32 @@ const folder = computed(() =>
   getGraphicFolder(String(route.params.id ?? ""))
 );
 
-const images = ref<string[]>([]);
+const thumbs = ref<string[]>([]);
+const fulls = ref<Record<number, string>>({});
 const activeIndex = ref(-1);
 
 watch(
   folder,
   async (current) => {
-    images.value = [];
+    thumbs.value = [];
+    fulls.value = {};
     activeIndex.value = -1;
     if (!current) return;
-    images.value = await loadFolderImages(current.id);
+    thumbs.value = await loadFolderThumbs(current.id);
   },
   { immediate: true }
 );
 
+watch(activeIndex, async (index) => {
+  const current = folder.value;
+  if (!current || index < 0 || fulls.value[index]) return;
+  const src = await loadFolderImageFull(current.id, index);
+  if (src) fulls.value = { ...fulls.value, [index]: src };
+});
+
 const activeSrc = computed(() => {
   if (activeIndex.value < 0) return null;
-  return images.value[activeIndex.value] ?? null;
+  return fulls.value[activeIndex.value] ?? thumbs.value[activeIndex.value] ?? null;
 });
 
 function openAt(index: number) {

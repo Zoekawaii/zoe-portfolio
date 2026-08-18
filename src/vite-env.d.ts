@@ -13,3 +13,8 @@ declare module '*.vue' {
   const component: DefineComponent<{}, {}, any>
   export default component
 }
+
+declare module '*?w=720&quality=70' {
+  const src: string;
+  export default src;
+}

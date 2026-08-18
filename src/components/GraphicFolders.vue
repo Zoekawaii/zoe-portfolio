@@ -1,8 +1,12 @@
 <template>
-  <div class="grid grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 md:gap-10">
+  <div
+    ref="gridRef"
+    class="grid grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 md:gap-10"
+  >
     <router-link
       v-for="folder in folders"
       :key="folder.id"
+      :data-folder-id="folder.id"
       :to="{ name: 'graphic-folder', params: { id: folder.id } }"
       class="folder-card group relative block pt-14 sm:pt-16 text-left outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-4"
     >
@@ -58,27 +62,47 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { onBeforeUnmount, onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import {
   graphicFolders,
   loadFolderPeeks,
   type GraphicFolder,
+  type GraphicFolderId,
 } from "@/data/graphicFolders";
 
 const { t } = useI18n();
 const folders = graphicFolders;
 const peeks = ref<Record<string, string[]>>({});
+const gridRef = ref<HTMLElement | null>(null);
+let observer: IntersectionObserver | undefined;
+const loadingIds = new Set<string>();
 
-onMounted(async () => {
-  const loaded = await Promise.all(
-    folders.map(async (folder) => {
-      const images = await loadFolderPeeks(folder.id);
-      return [folder.id, images] as const;
-    })
+async function loadPeeksFor(id: GraphicFolderId) {
+  if (peeks.value[id] || loadingIds.has(id)) return;
+  loadingIds.add(id);
+  const images = await loadFolderPeeks(id);
+  peeks.value = { ...peeks.value, [id]: images };
+}
+
+onMounted(() => {
+  if (!gridRef.value) return;
+  observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const id = entry.target.getAttribute("data-folder-id");
+        if (id) loadPeeksFor(id as GraphicFolderId);
+      }
+    },
+    { rootMargin: "160px 0px" }
   );
-  peeks.value = Object.fromEntries(loaded);
+  gridRef.value
+    .querySelectorAll("[data-folder-id]")
+    .forEach((el) => observer?.observe(el));
 });
+
+onBeforeUnmount(() => observer?.disconnect());
 
 function peekImages(folder: GraphicFolder): string[] {
   return peeks.value[folder.id] ?? [];

@@ -139,7 +139,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
-import profileImg from "@/assets/images/me.webp";
+import profileImg from "@/assets/images/me.webp?w=720&quality=70";
 
 interface Tool {
   name: string;

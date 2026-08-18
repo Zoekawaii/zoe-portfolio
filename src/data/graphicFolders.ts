@@ -10,6 +10,7 @@
  *
  * 請放 webp。檔名建議用英文與連字號。
  * 同一資料夾內依檔名排序；封面用該資料夾第一張。
+ * 列表／資料夾卡片用 720px 縮圖；點開 Lightbox 才載原圖。
  */
 
 export type GraphicFolderId =
@@ -55,14 +56,25 @@ const FOLDER_META: {
   },
 ];
 
-const imageLoaders = import.meta.glob<string>(
+const thumbLoaders = import.meta.glob<string>(
+  "../assets/images/graphic/*/*.webp",
+  {
+    query: { w: "720", quality: "70", format: "webp" },
+    import: "default",
+  }
+);
+
+const fullLoaders = import.meta.glob<string>(
   "../assets/images/graphic/*/*.webp",
   { import: "default" }
 );
 
-function loadersFor(folderId: GraphicFolderId): ImageLoader[] {
+function loadersFor(
+  folderId: GraphicFolderId,
+  modules: Record<string, ImageLoader>
+): ImageLoader[] {
   const needle = `/graphic/${folderId}/`;
-  return Object.entries(imageLoaders)
+  return Object.entries(modules)
     .filter(([path]) => path.includes(needle))
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([, loader]) => loader);
@@ -70,7 +82,7 @@ function loadersFor(folderId: GraphicFolderId): ImageLoader[] {
 
 export const graphicFolders: GraphicFolder[] = FOLDER_META.map((meta) => ({
   ...meta,
-  count: loadersFor(meta.id).length,
+  count: loadersFor(meta.id, thumbLoaders).length,
 }));
 
 export function getGraphicFolder(
@@ -83,12 +95,22 @@ export async function loadFolderPeeks(
   folderId: GraphicFolderId,
   n = 3
 ): Promise<string[]> {
-  const loaders = loadersFor(folderId).slice(0, n);
+  const loaders = loadersFor(folderId, thumbLoaders).slice(0, n);
   return Promise.all(loaders.map((load) => load()));
 }
 
-export async function loadFolderImages(
+export async function loadFolderThumbs(
   folderId: GraphicFolderId
 ): Promise<string[]> {
-  return Promise.all(loadersFor(folderId).map((load) => load()));
+  return Promise.all(
+    loadersFor(folderId, thumbLoaders).map((load) => load())
+  );
+}
+
+export async function loadFolderImageFull(
+  folderId: GraphicFolderId,
+  index: number
+): Promise<string | undefined> {
+  const loader = loadersFor(folderId, fullLoaders)[index];
+  return loader?.();
 }
