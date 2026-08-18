@@ -86,9 +86,10 @@
 
           <div class="min-h-0 flex-1 overflow-y-auto bg-gray-100">
             <img
-              :src="item.detailImage ?? item.image"
+              :src="detailSrc"
               :alt="t(item.titleKey)"
               class="block w-full h-auto"
+              decoding="async"
             />
           </div>
         </div>
@@ -98,13 +99,14 @@
 </template>
 
 <script setup lang="ts">
-import { watch, onBeforeUnmount } from "vue";
+import { ref, watch, onBeforeUnmount } from "vue";
 import { useI18n } from "vue-i18n";
-import type { WorkItem } from "@/data/works";
+import { loadWebScreenshot, type WorkItem } from "@/data/works";
 
 const props = defineProps<{ item: WorkItem | null }>();
 const emit = defineEmits<{ close: [] }>();
 const { t } = useI18n();
+const detailSrc = ref("");
 
 function onKeydown(e: KeyboardEvent) {
   if (e.key === "Escape") emit("close");
@@ -112,12 +114,18 @@ function onKeydown(e: KeyboardEvent) {
 
 watch(
   () => props.item,
-  (val) => {
+  async (val) => {
     if (typeof document === "undefined") return;
     if (val) {
+      detailSrc.value = val.image;
       document.body.style.overflow = "hidden";
       window.addEventListener("keydown", onKeydown);
+      if (val.screenshot) {
+        const src = await loadWebScreenshot(val.screenshot);
+        if (src && props.item?.id === val.id) detailSrc.value = src;
+      }
     } else {
+      detailSrc.value = "";
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKeydown);
     }

@@ -14,6 +14,7 @@
           :alt="t(item.titleKey)"
           class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           loading="lazy"
+          decoding="async"
         />
 
         <!-- hover 上滑面板：簡述（手機隱藏，sm 以上才 hover 顯示） -->

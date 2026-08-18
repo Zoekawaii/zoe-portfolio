@@ -23,13 +23,11 @@ export interface GraphicFolder {
   id: GraphicFolderId;
   /** i18n key：分類名稱 */
   titleKey: string;
-  /** 該分類下的所有圖片 URL（已由 Vite 處理） */
-  images: string[];
-  /** 封面（第一張；若無圖則為空字串） */
-  cover: string;
-  /** 張數 */
+  /** 張數（不需載入圖片檔就能算） */
   count: number;
 }
+
+type ImageLoader = () => Promise<string>;
 
 const FOLDER_META: {
   id: GraphicFolderId;
@@ -57,31 +55,40 @@ const FOLDER_META: {
   },
 ];
 
-const imageModules = import.meta.glob<string>(
+const imageLoaders = import.meta.glob<string>(
   "../assets/images/graphic/*/*.webp",
-  { eager: true, import: "default" }
+  { import: "default" }
 );
 
-function imagesFor(folderId: GraphicFolderId): string[] {
+function loadersFor(folderId: GraphicFolderId): ImageLoader[] {
   const needle = `/graphic/${folderId}/`;
-  return Object.entries(imageModules)
+  return Object.entries(imageLoaders)
     .filter(([path]) => path.includes(needle))
     .sort(([a], [b]) => a.localeCompare(b))
-    .map(([, url]) => url);
+    .map(([, loader]) => loader);
 }
 
-export const graphicFolders: GraphicFolder[] = FOLDER_META.map((meta) => {
-  const images = imagesFor(meta.id);
-  return {
-    ...meta,
-    images,
-    cover: images[0] ?? "",
-    count: images.length,
-  };
-});
+export const graphicFolders: GraphicFolder[] = FOLDER_META.map((meta) => ({
+  ...meta,
+  count: loadersFor(meta.id).length,
+}));
 
 export function getGraphicFolder(
   id: string
 ): GraphicFolder | undefined {
   return graphicFolders.find((f) => f.id === id);
+}
+
+export async function loadFolderPeeks(
+  folderId: GraphicFolderId,
+  n = 3
+): Promise<string[]> {
+  const loaders = loadersFor(folderId).slice(0, n);
+  return Promise.all(loaders.map((load) => load()));
+}
+
+export async function loadFolderImages(
+  folderId: GraphicFolderId
+): Promise<string[]> {
+  return Promise.all(loadersFor(folderId).map((load) => load()));
 }

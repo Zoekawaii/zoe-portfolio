@@ -37,7 +37,7 @@
           class="columns-1 sm:columns-2 lg:columns-3 gap-4 sm:gap-6"
         >
           <button
-            v-for="(src, index) in folder.images"
+            v-for="(src, index) in images"
             :key="src"
             type="button"
             class="gallery-item mb-4 sm:mb-6 block w-full break-inside-avoid overflow-hidden border-2 border-transparent transition-colors hover:border-blue-600 cursor-pointer"
@@ -49,6 +49,7 @@
               :alt="`${t(folder.titleKey)} ${index + 1}`"
               class="block w-full h-auto"
               loading="lazy"
+              decoding="async"
             />
           </button>
         </div>
@@ -59,25 +60,24 @@
       :src="activeSrc"
       :alt="folder ? t(folder.titleKey) : ''"
       :has-prev="activeIndex > 0"
-      :has-next="folder ? activeIndex < folder.images.length - 1 : false"
+      :has-next="activeIndex < images.length - 1"
       @close="activeIndex = -1"
       @prev="activeIndex = Math.max(0, activeIndex - 1)"
-      @next="
-        activeIndex = folder
-          ? Math.min(folder.images.length - 1, activeIndex + 1)
-          : -1
-      "
+      @next="activeIndex = Math.min(images.length - 1, activeIndex + 1)"
     />
   </main>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import PixelDecor from "@/components/PixelDecor.vue";
 import ImageLightbox from "@/components/ImageLightbox.vue";
-import { getGraphicFolder } from "@/data/graphicFolders";
+import {
+  getGraphicFolder,
+  loadFolderImages,
+} from "@/data/graphicFolders";
 
 const { t } = useI18n();
 const route = useRoute();
@@ -86,11 +86,23 @@ const folder = computed(() =>
   getGraphicFolder(String(route.params.id ?? ""))
 );
 
+const images = ref<string[]>([]);
 const activeIndex = ref(-1);
 
+watch(
+  folder,
+  async (current) => {
+    images.value = [];
+    activeIndex.value = -1;
+    if (!current) return;
+    images.value = await loadFolderImages(current.id);
+  },
+  { immediate: true }
+);
+
 const activeSrc = computed(() => {
-  if (!folder.value || activeIndex.value < 0) return null;
-  return folder.value.images[activeIndex.value] ?? null;
+  if (activeIndex.value < 0) return null;
+  return images.value[activeIndex.value] ?? null;
 });
 
 function openAt(index: number) {

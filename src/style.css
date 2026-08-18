@@ -1,9 +1,10 @@
 @import "tailwindcss";
 @font-face {
-  font-family: 'departure-mono';
-  src: url('/fonts/DepartureMono-Regular.otf') format('opentype');
+  font-family: "departure-mono";
+  src: url("./assets/fonts/DepartureMono-Regular.otf") format("opentype");
   font-weight: normal;
   font-style: normal;
+  font-display: swap;
 }
 
 :root {

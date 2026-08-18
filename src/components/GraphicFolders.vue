@@ -22,6 +22,7 @@
             alt=""
             class="aspect-[4/3] w-full object-cover"
             loading="lazy"
+            decoding="async"
           />
         </div>
 
@@ -57,17 +58,30 @@
 </template>
 
 <script setup lang="ts">
+import { onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import {
   graphicFolders,
+  loadFolderPeeks,
   type GraphicFolder,
 } from "@/data/graphicFolders";
 
 const { t } = useI18n();
 const folders = graphicFolders;
+const peeks = ref<Record<string, string[]>>({});
+
+onMounted(async () => {
+  const loaded = await Promise.all(
+    folders.map(async (folder) => {
+      const images = await loadFolderPeeks(folder.id);
+      return [folder.id, images] as const;
+    })
+  );
+  peeks.value = Object.fromEntries(loaded);
+});
 
 function peekImages(folder: GraphicFolder): string[] {
-  return folder.images.slice(0, 3);
+  return peeks.value[folder.id] ?? [];
 }
 </script>
 

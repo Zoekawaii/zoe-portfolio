@@ -12,17 +12,19 @@ import upgradeSeason26Img from "@/assets/images/UpgradeSeason26_KV.webp";
  * 檔名對應 screenshot，請放 webp。
  * 還沒放圖時，彈窗會先用 Grid 的 KV 圖。
  */
-const webScreenshots = import.meta.glob<string>(
+const webScreenshotLoaders = import.meta.glob<string>(
   "../assets/images/web-screenshots/*.webp",
-  { eager: true, import: "default" }
+  { import: "default" }
 );
 
-function webScreenshot(filename: string): string | undefined {
-  const match = Object.entries(webScreenshots).find(([path]) => {
+export async function loadWebScreenshot(
+  filename: string
+): Promise<string | undefined> {
+  const match = Object.entries(webScreenshotLoaders).find(([path]) => {
     const base = path.split("/").pop() ?? "";
     return base.startsWith(`${filename}.`);
   });
-  return match?.[1];
+  return match?.[1]();
 }
 
 export type WorkCategory = "web" | "graphic";
@@ -39,7 +41,7 @@ export interface WorkItem {
   tools: string[];
   year: string;
   featured: boolean;
-  detailImage?: string;
+  screenshot?: string;
   link?: string;
 }
 
@@ -69,9 +71,7 @@ function webWork(input: WebWorkInput): WorkItem {
     tools: input.tools,
     year: input.year,
     featured: input.featured ?? true,
-    detailImage: input.screenshot
-      ? webScreenshot(input.screenshot)
-      : undefined,
+    screenshot: input.screenshot,
     link: input.link,
   };
 }
