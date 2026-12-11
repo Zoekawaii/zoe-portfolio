@@ -9,88 +9,94 @@
         <div
           class="relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden bg-white shadow-2xl"
         >
-          <div class="relative shrink-0 border-b-2 border-blue-600 bg-white p-6 pr-12">
-            <button
-              type="button"
-              class="absolute right-4 top-4 p-1 text-gray-400 transition-colors hover:text-blue-600"
-              aria-label="Close"
-              @click="emit('close')"
+          <button
+            type="button"
+            class="absolute right-3 top-3 z-20 bg-white/90 p-1 text-gray-400 transition-colors hover:text-blue-600"
+            aria-label="Close"
+            @click="emit('close')"
+          >
+            <svg
+              class="h-6 w-6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
             >
-              <svg
-                class="h-6 w-6"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M6 6l12 12M18 6L6 18"
-                />
-              </svg>
-            </button>
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M6 6l12 12M18 6L6 18"
+              />
+            </svg>
+          </button>
 
-            <h2 class="text-2xl font-bold leading-snug text-gray-900">
-              {{ t(item.titleKey) }}
-            </h2>
-            <p class="mt-3 text-sm leading-relaxed text-gray-600">
-              {{ t(item.descKey) }}
-            </p>
-
-            <dl class="mt-5 grid gap-4 sm:grid-cols-2">
-              <div>
-                <dt class="text-xs font-bold tracking-[0.2em] text-gray-400">
-                  {{ t("works.labels.role") }}
-                </dt>
-                <dd class="mt-1 text-sm text-gray-800">
-                  {{ t(item.roleKey) }}
-                </dd>
-              </div>
-              <div>
-                <dt class="text-xs font-bold tracking-[0.2em] text-gray-400">
-                  {{ t("works.labels.highlight") }}
-                </dt>
-                <dd class="mt-1 text-sm text-gray-800">
-                  {{ t(item.highlightKey) }}
-                </dd>
-              </div>
-            </dl>
-
-            <div class="mt-4">
-              <p class="text-xs font-bold tracking-[0.2em] text-gray-400">
-                {{ t("works.labels.tech") }}
+          <div
+            ref="bodyEl"
+            class="relative min-h-0 overflow-y-auto overscroll-contain"
+          >
+            <div class="border-b-2 border-blue-600 p-6 pr-12">
+              <h2 class="text-2xl font-bold leading-snug text-gray-900">
+                {{ t(item.titleKey) }}
+              </h2>
+              <p class="mt-3 text-sm leading-relaxed text-gray-600">
+                {{ t(item.descKey) }}
               </p>
-              <div class="mt-2 flex flex-wrap gap-1.5">
-                <span
-                  v-for="tool in item.tools"
-                  :key="tool"
-                  class="border border-blue-600/20 px-2 py-0.5 text-xs text-gray-600"
-                >
-                  {{ tool }}
-                </span>
+
+              <div class="mt-5 grid gap-5 sm:grid-cols-2 sm:items-start">
+                <div class="space-y-4">
+                  <div>
+                    <p class="text-xs font-bold tracking-[0.2em] text-gray-400">
+                      {{ t("works.labels.role") }}
+                    </p>
+                    <p class="mt-1 text-sm text-gray-800">
+                      {{ t(item.roleKey) }}
+                    </p>
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold tracking-[0.2em] text-gray-400">
+                      {{ t("works.labels.tech") }}
+                    </p>
+                    <div class="mt-2 flex flex-wrap gap-1.5">
+                      <span
+                        v-for="tool in item.tools"
+                        :key="tool"
+                        class="border border-blue-600/20 px-2 py-0.5 text-xs text-gray-600"
+                      >
+                        {{ tool }}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <p class="text-xs font-bold tracking-[0.2em] text-gray-400">
+                    {{ t("works.labels.highlight") }}
+                  </p>
+                  <p class="mt-1 text-sm leading-relaxed text-gray-800">
+                    {{ t(item.highlightKey) }}
+                  </p>
+                </div>
               </div>
+
+              <a
+                v-if="item.link"
+                :href="item.link"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-5 inline-flex items-center gap-2 border-2 border-blue-600 bg-blue-600 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+              >
+                {{ t("works.viewLive") }}
+                <span aria-hidden="true">&rarr;</span>
+              </a>
             </div>
 
-            <a
-              v-if="item.link"
-              :href="item.link"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="mt-5 inline-flex items-center gap-2 border-2 border-blue-600 bg-blue-600 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
-            >
-              {{ t("works.viewLive") }}
-              <span aria-hidden="true">&rarr;</span>
-            </a>
-          </div>
-
-          <div class="min-h-0 flex-1 overflow-y-auto bg-gray-100">
-            <img
-              :src="detailSrc"
-              :alt="t(item.titleKey)"
-              class="block w-full h-auto"
-              decoding="async"
-            />
+            <div class="bg-gray-100">
+              <img
+                :src="detailSrc"
+                :alt="t(item.titleKey)"
+                class="block h-auto w-full"
+                decoding="async"
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -99,7 +105,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch, onBeforeUnmount } from "vue";
+import { nextTick, ref, watch, onBeforeUnmount } from "vue";
 import { useI18n } from "vue-i18n";
 import { loadWebScreenshot, type WorkItem } from "@/data/works";
 
@@ -107,6 +113,7 @@ const props = defineProps<{ item: WorkItem | null }>();
 const emit = defineEmits<{ close: [] }>();
 const { t } = useI18n();
 const detailSrc = ref("");
+const bodyEl = ref<HTMLElement | null>(null);
 
 function onKeydown(e: KeyboardEvent) {
   if (e.key === "Escape") emit("close");
@@ -120,6 +127,8 @@ watch(
       detailSrc.value = val.image;
       document.body.style.overflow = "hidden";
       window.addEventListener("keydown", onKeydown);
+      await nextTick();
+      if (bodyEl.value) bodyEl.value.scrollTop = 0;
       if (val.screenshot) {
         const src = await loadWebScreenshot(val.screenshot);
         if (src && props.item?.id === val.id) detailSrc.value = src;

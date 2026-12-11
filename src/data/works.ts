@@ -5,6 +5,7 @@ import teamgroupecoforce24Img from "@/assets/images/teamgroupecoforce24_KV.webp?
 import unlockthenexttierImg from "@/assets/images/unlockthenexttier_KV.webp?w=720&quality=70";
 import brandmonth26Img from "@/assets/images/brandmonth26_KV.webp?w=720&quality=70";
 import upgradeSeason26Img from "@/assets/images/UpgradeSeason26_KV.webp?w=720&quality=70";
+import reviewOf2026Img from "@/assets/images/ReviewOf2026_KV.webp?w=720&quality=70";
 
 /**
  * 彈窗用的完整網頁長截圖。
@@ -82,6 +83,15 @@ function webWork(input: WebWorkInput): WorkItem {
  * - 新增作品時，插到該分類區塊的最上面即可
  */
 export const works: WorkItem[] = [
+  webWork({
+    id: "web-review-of-2026",
+    i18nKey: "reviewOf2026",
+    image: reviewOf2026Img,
+    tools: ["Vue3", "SSG", "TailwindCSS", "Apps Script", "Cloudflare Turnstile"],
+    year: "2026",
+    screenshot: "reviewof2026",
+    link: "https://event.teamgroupinc.com/reviewof2026/tw/",
+  }),
   webWork({
     id: "web-upgrade-season-2026",
     i18nKey: "upgradeSeason2026",

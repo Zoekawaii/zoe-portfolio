@@ -3,7 +3,7 @@
 // .env 範例：
 //   VITE_GITHUB_USERNAME=你的GitHub帳號
 //
-// 沒設定時會使用以下預設值（GitHub 帳號為佔位字串）。
+// 沒設定時會使用以下預設值。
 
 export const GITHUB_USERNAME =
-  import.meta.env.VITE_GITHUB_USERNAME || "your-username";
+  import.meta.env.VITE_GITHUB_USERNAME || "Zoekawaii";

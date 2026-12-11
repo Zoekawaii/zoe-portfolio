@@ -188,6 +188,15 @@ export default {
             "Structured information hierarchy so gift conditions and channel details are easier to read",
           year: "2026",
         },
+        reviewOf2026: {
+          title: "Review of 2026",
+          subtitle: "Global Media Review Mission",
+          desc: "A global media-review mission page that guides visitors through product reviews, star-energy collection, a personal certificate, and the lucky draw.",
+          role: "Front-end development, visual & interaction design",
+          highlight:
+            "You first see a star gate, a mission intro, and an opening video. Three cubes show your progress, and products you have opened are marked as read. The cubes light up only after you read three different products. You can then type your name and download your own certificate, and your progress stays until you close the tab. Before the lucky draw, you have to scroll the rules to the bottom before you can agree. Missing or incorrect answers are pointed out, you can see whether it went through, and the page checks that a real person is filling it in so it can't be spammed by a script.",
+          year: "2026",
+        },
       },
     },
   },
