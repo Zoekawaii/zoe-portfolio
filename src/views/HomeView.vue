@@ -24,7 +24,7 @@
         <h2
           class="text-4xl sm:text-5xl lg:text-7xl text-blue-600 text-start mb-12"
         >
-          Web Design
+          {{ t("works.category.web") }}
         </h2>
         <WorksGrid :items="featuredWeb" />
         <div class="mt-10">
@@ -49,7 +49,7 @@
         <h2
           class="text-4xl sm:text-5xl lg:text-7xl text-blue-600 text-start mb-12"
         >
-          Graphic Design
+          {{ t("works.category.graphic") }}
         </h2>
         <GraphicFolders />
       </div>

@@ -3,26 +3,24 @@ export default {
     eyebrow: "作品集 / 2026",
     titleLine1: "ZOE",
     titleLine2: "YOU",
-    headline: "以前端開發為主，結合設計思維，做出清楚、好用又有互動的介面。",
-    intro: "從設計到開發，讓每個想法真正被實現。",
+    headline: "網頁設計師 × 前端開發",
+    intro: "結合視覺設計與前端開發，打造直覺、易用且具有互動性的網頁體驗。",
     skills: {
       frontend: "前端開發",
-      motion: "動態與互動",
-      designer: "視覺設計",
+      motion: "動態與互動設計",
+      designer: "視覺與介面設計",
     },
     scroll: "向下瀏覽",
   },
   about: {
     title: "About",
     intro: {
-      headline: "我喜歡把設計做成真正可以使用的東西。",
+      headline: "從設計構想到網站實現。",
       body1:
-        "設計出身，但不滿足於只把稿子交出去，所以我開始學著自己把它寫成可以互動的介面。對我來說，前端不只是把設計稿還原出來，而是讓一個想法真正變成可以被操作、被使用的東西。",
-      body2:
-        "從 UI  到前端開發與互動效果，我喜歡參與從畫面到實作的過程，也享受把細節一點一點做出來的成就感。",
+        "我具備視覺設計與數位行銷背景，結合設計思維及前端開發能力，從初期構想到網站正式上線，打造兼具美感、功能與互動性的網頁體驗。",
     },
-    journeyTitle: "Journey",
-    skillsTitle: "Skills / Expertise",
+    journeyTitle: "學經歷",
+    skillsTitle: "Skills & Expertise",
     toolsTitle: "TOOLS",
     proficiencyTitle: "PROFICIENCY",
     timeline: {
@@ -51,33 +49,44 @@ export default {
         description: "結合視覺設計與 Vue.js 前端開發，從 UI 設計到網站實作，參與完整的網頁開發流程。",
       },
     },
-    proficiency: {
-      proficient: {
-        label: "熟練",
+    domains: {
+      visual: {
+        label: "視覺與介面設計",
         items: {
-          visualDesign: "視覺 / 平面設計",
+          visualDesign: "Visual Design",
+          graphicDesign: "Graphic Design",
+          figma: "Figma",
           photoshop: "Photoshop",
           illustrator: "Illustrator",
-          htmlCss: "HTML / CSS",
-          tailwind: "Tailwind",
-          responsive: "響應式設計",
         },
       },
-      comfortable: {
-        label: "上手",
+      frontend: {
+        label: "前端開發",
         items: {
+          html: "HTML",
+          css: "CSS",
+          javascript: "JavaScript",
           vue: "Vue 3",
-          gsap: "GSAP 動畫",
-          figma: "Figma",
-          components: "元件化開發",
+          tailwind: "Tailwind CSS",
+          responsive: "Responsive Design",
+          components: "Component-Based Development",
+          git: "Git / GitHub",
+        },
+      },
+      interaction: {
+        label: "互動與系統串接",
+        items: {
+          gsap: "GSAP",
+          scrollTrigger: "ScrollTrigger",
+          api: "API Integration",
+          appsScript: "Google Apps Script",
         },
       },
       learning: {
-        label: "學習中",
+        label: "持續學習",
         items: {
           typescript: "TypeScript",
-          api: "API 串接",
-          advancedFrontend: "進階前端工程",
+          advancedFrontend: "Advanced Front-End Development",
         },
       },
     },
@@ -91,23 +100,23 @@ export default {
     briefsIntro:
       "每件網頁作品的職責、技術與亮點整理，方便快速了解我實際做了什麼。",
     labels: {
-      role: "負責什麼",
+      role: "負責項目",
       tech: "使用技術",
-      highlight: "API / 互動亮點",
+      highlight: "專案亮點",
     },
     allTitle: "All Works",
     showAll: "顯示全部",
     backHome: "回首頁",
     filterAll: "全部",
     category: {
-      web: "網頁設計",
-      graphic: "平面設計",
+      web: "Web Design & Development",
+      graphic: "Graphic Design",
     },
     graphic: {
       count: "{n} 張",
       emptyFolder: "尚無圖片",
       backToFolders: "回平面分類",
-      notFound: "找不到這個分類",
+      notFound: "Folder not found",
       folders: {
         channelPromo: "通路促銷",
         socialAds: "社群廣告",
@@ -119,6 +128,11 @@ export default {
     role: "角色",
     scope: "範圍",
     year: "年份",
+    roleTags: {
+      visual: "視覺設計",
+      frontend: "前端開發",
+      interaction: "互動設計",
+    },
     webDesign: {
       slides: {
         australia: {
@@ -126,8 +140,11 @@ export default {
           subtitle: "Vue3 活動頁",
           desc: "澳洲區通路促銷活動頁，引導使用者完成活動流程並提交參與資料。",
           role: "前端開發、視覺與互動設計",
-          highlight:
-            "串接 Google Apps Script API，處理表單送出與圖片上傳，並處理送出中/成功/失敗狀態",
+          highlight: [
+            "串接 Google Apps Script API 處理表單送出",
+            "支援圖片上傳",
+            "提供送出中、成功及錯誤狀態回饋",
+          ],
           year: "2025",
         },
         computex: {
@@ -135,8 +152,11 @@ export default {
           subtitle: "電腦展產品介紹頁",
           desc: "COMPUTEX2025展會期間的產品介紹頁，用來快速呈現多款新品賣點與活動資訊。",
           role: "前端開發、視覺與互動設計",
-          highlight:
-            "KV漂浮五款產品熱點，點擊可跳轉至對應介紹；產品圖與文案隨狀態同步切換",
+          highlight: [
+            "首屏設計五款互動式產品熱點",
+            "點擊熱點可跳轉至對應產品介紹",
+            "產品圖片與文案依互動狀態同步切換",
+          ],
           year: "2025",
         },
         brandMonth: {
@@ -144,7 +164,10 @@ export default {
           subtitle: "品牌月活動頁",
           desc: "台灣通路品牌月活動頁，整理優惠資訊與活動規則，方便消費者快速了解參加方法。",
           role: "前端開發、視覺與互動設計",
-          highlight: "以GSAP製作滾動動畫；ScrollTrigger控制動畫進度",
+          highlight: [
+            "使用 GSAP 製作網頁滾動動畫",
+            "透過 ScrollTrigger 同步控制動畫進度",
+          ],
           year: "2025",
         },
         ecoForce: {
@@ -152,7 +175,10 @@ export default {
           subtitle: "環保主題活動頁",
           desc: "菲律賓區環保產品促銷活動頁，介紹 ECO 系列商品並引導消費者上傳購買證明參加抽獎。",
           role: "前端開發、視覺設計",
-          highlight: "手機至桌機的響應式切版，確保活動資訊在各裝置皆清晰可讀",
+          highlight: [
+            "支援手機至桌機的響應式網頁",
+            "確保各種螢幕尺寸下的活動資訊清晰可讀",
+          ],
           year: "2024",
         },
         unlockthenexttier: {
@@ -160,8 +186,11 @@ export default {
           subtitle: "問卷 × 轉盤抽獎活動頁",
           desc: "澳洲區遊戲/創作主題促銷頁，引導使用者認識產品後完成問卷並參與轉盤抽獎。",
           role: "前端開發、視覺與互動設計",
-          highlight:
-            "串接Apps Script記錄問卷與個人資料；抽獎後將結果回寫，並以Cloudflare Turnstile機器人驗證防弊",
+          highlight: [
+            "串接 Google Apps Script，記錄問卷與參與者資料",
+            "轉盤抽獎與抽獎結果回寫",
+            "Cloudflare Turnstile 防機器人驗證",
+          ],
           year: "2026",
         },
         upgradeSeason2026: {
@@ -169,7 +198,11 @@ export default {
           subtitle: "序號登錄活動頁",
           desc: "越南區升級季活動頁，讓消費者登錄購買序號與發票，參與抽獎。",
           role: "前端開發、視覺與互動設計",
-          highlight: "多組序號登錄與發票上傳表單，含必填驗證與送出狀態回饋",
+          highlight: [
+            "支援多組產品序號登錄與發票上傳",
+            "必填欄位驗證",
+            "表單送出狀態回饋",
+          ],
           year: "2026",
         },
         brandmonth26: {
@@ -177,7 +210,10 @@ export default {
           subtitle: "品牌月活動頁",
           desc: "台灣通路品牌月活動頁，整理優惠資訊與活動規則，方便消費者快速了解參加方法。",
           role: "前端開發、視覺設計",
-          highlight: "依活動規則整理資訊層級，讓贈品條件與通路資訊更容易閱讀",
+          highlight: [
+            "依活動規則規劃資訊層級",
+            "優化贈品資格與通路資訊的可讀性",
+          ],
           year: "2026",
         },
         reviewOf2026: {
@@ -185,8 +221,12 @@ export default {
           subtitle: "全球媒體評測任務頁",
           desc: "全球媒體評測任務活動頁，引導使用者閱讀產品評測、收集星能量並解鎖榮譽證書，再參加抽獎。",
           role: "前端開發、視覺與互動設計",
-          highlight:
-            "進場會先看到星門、任務說明和開場影片。館內有三顆魔方表示進度，看過的產品會標成已讀；看完三個不同產品，魔方才會亮起，這時可以輸入名字並下載自己的證書，關掉這個分頁前進度都會留著。參加抽獎前，要先把注意事項滑到最底才能勾選同意。漏填或填錯會提示，送出後也看得到結果，而且會先確認是真人在填，避免被人用程式亂刷。",
+          highlight: [
+            "三階段任務進度追蹤、已讀標記與解鎖動畫",
+            "個人化電子證書下載與分頁內進度保存",
+            "活動條款閱讀確認與表單欄位驗證",
+            "表單送出狀態回饋與 Cloudflare Turnstile 防機器人驗證",
+          ],
           year: "2026",
         },
       },

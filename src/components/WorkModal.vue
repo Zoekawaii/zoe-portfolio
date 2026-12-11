@@ -42,38 +42,46 @@
                 {{ t(item.descKey) }}
               </p>
 
-              <div class="mt-5 grid gap-5 sm:grid-cols-2 sm:items-start">
-                <div class="space-y-4">
-                  <div>
-                    <p class="text-xs font-bold tracking-[0.2em] text-gray-400">
-                      {{ t("works.labels.role") }}
-                    </p>
-                    <p class="mt-1 text-sm text-gray-800">
-                      {{ t(item.roleKey) }}
-                    </p>
+              <div class="mt-5 space-y-5">
+                <div>
+                  <p class="text-xs font-bold tracking-[0.2em] text-gray-400">
+                    {{ t("works.labels.role") }}
+                  </p>
+                  <div class="mt-2 flex flex-wrap gap-1.5">
+                    <span
+                      v-for="tag in item.roleTags"
+                      :key="tag"
+                      class="border-2 border-blue-600 px-2 py-0.5 text-xs font-medium text-blue-600"
+                    >
+                      {{ t(`works.roleTags.${tag}`) }}
+                    </span>
                   </div>
-                  <div>
-                    <p class="text-xs font-bold tracking-[0.2em] text-gray-400">
-                      {{ t("works.labels.tech") }}
-                    </p>
-                    <div class="mt-2 flex flex-wrap gap-1.5">
-                      <span
-                        v-for="tool in item.tools"
-                        :key="tool"
-                        class="border border-blue-600/20 px-2 py-0.5 text-xs text-gray-600"
-                      >
-                        {{ tool }}
-                      </span>
-                    </div>
+                </div>
+                <div>
+                  <p class="text-xs font-bold tracking-[0.2em] text-gray-400">
+                    {{ t("works.labels.tech") }}
+                  </p>
+                  <div class="mt-2 flex flex-wrap gap-1.5">
+                    <span
+                      v-for="tool in item.tools"
+                      :key="tool"
+                      class="border border-blue-600/20 px-2 py-0.5 text-xs text-gray-600"
+                    >
+                      {{ tool }}
+                    </span>
                   </div>
                 </div>
                 <div>
                   <p class="text-xs font-bold tracking-[0.2em] text-gray-400">
                     {{ t("works.labels.highlight") }}
                   </p>
-                  <p class="mt-1 text-sm leading-relaxed text-gray-800">
-                    {{ t(item.highlightKey) }}
-                  </p>
+                  <ul
+                    class="mt-1 list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-gray-800"
+                  >
+                    <li v-for="(line, index) in highlightLines" :key="index">
+                      {{ line }}
+                    </li>
+                  </ul>
                 </div>
               </div>
 
@@ -105,13 +113,20 @@
 </template>
 
 <script setup lang="ts">
-import { nextTick, ref, watch, onBeforeUnmount } from "vue";
+import { computed, nextTick, ref, watch, onBeforeUnmount } from "vue";
 import { useI18n } from "vue-i18n";
 import { loadWebScreenshot, type WorkItem } from "@/data/works";
 
 const props = defineProps<{ item: WorkItem | null }>();
 const emit = defineEmits<{ close: [] }>();
-const { t } = useI18n();
+const { t, tm } = useI18n();
+
+const highlightLines = computed(() => {
+  if (!props.item) return [];
+  const message = tm(props.item.highlightKey);
+  if (!Array.isArray(message)) return [];
+  return message.filter((line): line is string => typeof line === "string");
+});
 const detailSrc = ref("");
 const bodyEl = ref<HTMLElement | null>(null);
 

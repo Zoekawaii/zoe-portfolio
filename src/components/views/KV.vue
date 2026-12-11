@@ -187,13 +187,13 @@ onBeforeUnmount(() => {
 
         <div class="mt-8 flex flex-wrap justify-center gap-3 text-xs font-bold tracking-[0.22em]">
           <span class="skill-chip border-2 border-blue-600 px-3 py-2">
+            {{ t("kv.skills.designer") }}
+          </span>
+          <span class="skill-chip border-2 border-blue-600 px-3 py-2">
             {{ t("kv.skills.frontend") }}
           </span>
           <span class="skill-chip border-2 border-blue-600 px-3 py-2">
             {{ t("kv.skills.motion") }}
-          </span>
-          <span class="skill-chip border-2 border-blue-600 px-3 py-2">
-            {{ t("kv.skills.designer") }}
           </span>
         </div>
       </section>

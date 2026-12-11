@@ -114,21 +114,21 @@
 						class="absolute top-full left-0 pt-2 z-50"
 					>
 						<div
-							class="w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-2"
+							class="w-64 bg-white rounded-lg shadow-lg border border-gray-200 py-2"
 						>
 							<button
 								type="button"
 								@click="scrollToSection('web-design')"
 								class="w-full text-left px-4 py-2 text-sm text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition-colors"
 							>
-								Web Design
+								{{ t("works.category.web") }}
 							</button>
 							<button
 								type="button"
 								@click="scrollToSection('graphic-design')"
 								class="w-full text-left px-4 py-2 text-sm text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition-colors"
 							>
-								Graphic Design
+								{{ t("works.category.graphic") }}
 							</button>
 							<div class="my-1 border-t border-gray-100"></div>
 							<router-link
@@ -262,13 +262,13 @@
 						class="px-5 py-2.5 text-center text-sm text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition-colors"
 						@click="scrollToSection('web-design')"
 					>
-						Web Design
+						{{ t("works.category.web") }}
 					</button>
 					<button
 						class="px-5 py-2.5 text-center text-sm text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition-colors"
 						@click="scrollToSection('graphic-design')"
 					>
-						Graphic Design
+						{{ t("works.category.graphic") }}
 					</button>
 					<router-link
 						to="/works"

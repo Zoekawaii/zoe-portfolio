@@ -30,6 +30,8 @@ export async function loadWebScreenshot(
 
 export type WorkCategory = "web" | "graphic";
 
+export type WorkRoleTag = "visual" | "frontend" | "interaction";
+
 export interface WorkItem {
   id: string;
   category: WorkCategory;
@@ -39,6 +41,7 @@ export interface WorkItem {
   descKey: string;
   roleKey: string;
   highlightKey: string;
+  roleTags: WorkRoleTag[];
   tools: string[];
   year: string;
   featured: boolean;
@@ -51,6 +54,8 @@ type WebWorkInput = {
   /** 對應 locales 裡 works.webDesign.slides.{i18nKey} */
   i18nKey: string;
   image: string;
+  /** 依原本的 role 文案對應，沒有互動設計的作品不要加 interaction */
+  roleTags: WorkRoleTag[];
   tools: string[];
   year: string;
   featured?: boolean;
@@ -69,6 +74,7 @@ function webWork(input: WebWorkInput): WorkItem {
     descKey: `${base}.desc`,
     roleKey: `${base}.role`,
     highlightKey: `${base}.highlight`,
+    roleTags: input.roleTags,
     tools: input.tools,
     year: input.year,
     featured: input.featured ?? true,
@@ -87,6 +93,7 @@ export const works: WorkItem[] = [
     id: "web-review-of-2026",
     i18nKey: "reviewOf2026",
     image: reviewOf2026Img,
+    roleTags: ["visual", "frontend", "interaction"],
     tools: ["Vue 3", "SSG", "Tailwind CSS", "Google Apps Script", "Cloudflare Turnstile"],
     year: "2026",
     screenshot: "reviewof2026",
@@ -96,6 +103,7 @@ export const works: WorkItem[] = [
     id: "web-upgrade-season-2026",
     i18nKey: "upgradeSeason2026",
     image: upgradeSeason26Img,
+    roleTags: ["visual", "frontend", "interaction"],
     tools: ["Vue 3", "SSG", "Tailwind CSS", "Google Apps Script", "Cloudflare Turnstile"],
     year: "2026",
     screenshot: "UpgradeSeason26",
@@ -105,6 +113,7 @@ export const works: WorkItem[] = [
     id: "web-unlockthenexttier",
     i18nKey: "unlockthenexttier",
     image: unlockthenexttierImg,
+    roleTags: ["visual", "frontend", "interaction"],
     tools: ["Vue 3", "SSG", "Tailwind CSS", "Google Apps Script", "Cloudflare Turnstile"],
     year: "2026",
     screenshot: "unlockthenexttier",
@@ -114,6 +123,7 @@ export const works: WorkItem[] = [
     id: "web-brandmonth26",
     i18nKey: "brandmonth26",
     image: brandmonth26Img,
+    roleTags: ["visual", "frontend"],
     tools: ["Vue 3", "Tailwind CSS", "SSG"],
     year: "2026",
     screenshot: "brandmonth26",
@@ -123,6 +133,7 @@ export const works: WorkItem[] = [
     id: "web-computex",
     i18nKey: "computex",
     image: computex25Img,
+    roleTags: ["visual", "frontend", "interaction"],
     tools: ["HTML", "MasterCSS", "JavaScript"],
     year: "2025",
     screenshot: "computex",
@@ -132,6 +143,7 @@ export const works: WorkItem[] = [
     id: "web-brand-month",
     i18nKey: "brandMonth",
     image: brandmonth25Img,
+    roleTags: ["visual", "frontend", "interaction"],
     tools: ["HTML", "Bootstrap", "GSAP", "JavaScript"],
     year: "2025",
     link: "https://event.teamgroupinc.com/tw/brandmonth25/",
@@ -140,6 +152,7 @@ export const works: WorkItem[] = [
     id: "web-australia",
     i18nKey: "australia",
     image: gameUntamed25Img,
+    roleTags: ["visual", "frontend", "interaction"],
     tools: ["Vue 3", "Tailwind CSS", "Google Apps Script"],
     year: "2025",
     screenshot: "australia2025",
@@ -149,6 +162,7 @@ export const works: WorkItem[] = [
     id: "web-eco-force",
     i18nKey: "ecoForce",
     image: teamgroupecoforce24Img,
+    roleTags: ["visual", "frontend"],
     tools: ["HTML", "Bootstrap", "JavaScript"],
     year: "2024",
     featured: false,

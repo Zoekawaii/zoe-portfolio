@@ -34,7 +34,19 @@
         >
           {{ t(item.titleKey) }}
         </h3>
-        <div class="mt-3 flex flex-wrap gap-1.5">
+        <div
+          v-if="item.roleTags.length"
+          class="mt-3 flex flex-wrap gap-1.5"
+        >
+          <span
+            v-for="tag in item.roleTags"
+            :key="tag"
+            class="border-2 border-blue-600 px-2 py-0.5 text-xs font-medium text-blue-600"
+          >
+            {{ t(`works.roleTags.${tag}`) }}
+          </span>
+        </div>
+        <div class="mt-2 flex flex-wrap gap-1.5">
           <span
             v-for="tool in item.tools"
             :key="tool"

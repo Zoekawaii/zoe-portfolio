@@ -29,9 +29,6 @@
         <p class="mt-6 text-base md:text-lg leading-8 text-gray-700">
           {{ t("about.intro.body1") }}
         </p>
-        <p class="mt-4 text-base md:text-lg leading-8 text-gray-700">
-          {{ t("about.intro.body2") }}
-        </p>
       </div>
     </div>
 
@@ -105,25 +102,21 @@
         </div>
       </div>
 
-      <!-- 熟練度分層 -->
-      <p class="text-xs font-bold tracking-[0.25em] text-gray-500 mb-5">
-        {{ t("about.proficiencyTitle") }}
-      </p>
       <div class="space-y-5">
         <div
-          v-for="level in proficiency"
-          :key="level.label"
-          class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6"
+          v-for="domain in skillDomains"
+          :key="domain.id"
+          class="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-6"
         >
           <span
-            class="flex items-center gap-2 shrink-0 w-32 text-sm font-bold text-gray-900"
+            class="flex w-full shrink-0 items-center gap-2 pt-0 text-sm font-bold text-gray-900 sm:w-60 sm:pt-1.5"
           >
-            <span class="w-2.5 h-2.5" :class="level.dotClass"></span>
-            {{ level.label }}
+            <span class="h-2.5 w-2.5 shrink-0" :class="domain.dotClass"></span>
+            {{ domain.label }}
           </span>
           <div class="flex flex-wrap gap-2">
             <span
-              v-for="skill in level.items"
+              v-for="skill in domain.items"
               :key="skill"
               class="border-2 border-blue-600/20 px-3 py-1.5 text-sm text-gray-700"
             >
@@ -147,7 +140,8 @@ interface Tool {
   fallback?: string;
 }
 
-interface ProficiencyLevel {
+interface SkillDomain {
+  id: string;
   label: string;
   dotClass: string;
   items: string[];
@@ -183,7 +177,7 @@ const tools = ref<Tool[]>([
   // 網頁 / 前端
   { name: "HTML5", icon: "devicon-html5-plain" },
   { name: "CSS3", icon: "devicon-css3-plain" },
-  { name: "Tailwind", icon: "devicon-tailwindcss-plain" },
+  { name: "Tailwind CSS", icon: "devicon-tailwindcss-plain" },
   { name: "JavaScript", icon: "devicon-javascript-plain" },
   { name: "TypeScript", icon: "devicon-typescript-plain" },
   { name: "Vue 3", icon: "devicon-vuejs-plain" },
@@ -196,37 +190,45 @@ const tools = ref<Tool[]>([
   { name: "Figma", icon: "devicon-figma-plain" },
 ]);
 
-const proficiencyConfig = [
+const domainConfig = [
   {
-    id: "proficient",
+    id: "visual",
+    dotClass: "bg-blue-600",
+    itemIds: ["visualDesign", "graphicDesign", "figma", "photoshop", "illustrator"],
+  },
+  {
+    id: "frontend",
     dotClass: "bg-blue-600",
     itemIds: [
-      "htmlCss",
+      "html",
+      "css",
+      "javascript",
+      "vue",
       "tailwind",
       "responsive",
-      "visualDesign",
-      "photoshop",
-      "illustrator",
+      "components",
+      "git",
     ],
   },
   {
-    id: "comfortable",
-    dotClass: "bg-blue-600/60",
-    itemIds: ["vue", "gsap", "components", "figma"],
+    id: "interaction",
+    dotClass: "bg-blue-600",
+    itemIds: ["gsap", "scrollTrigger", "api", "appsScript"],
   },
   {
     id: "learning",
     dotClass: "bg-gray-400",
-    itemIds: ["typescript", "api", "advancedFrontend"],
+    itemIds: ["typescript", "advancedFrontend"],
   },
 ] as const;
 
-const proficiency = computed<ProficiencyLevel[]>(() =>
-  proficiencyConfig.map((level) => ({
-    label: t(`about.proficiency.${level.id}.label`),
-    dotClass: level.dotClass,
-    items: level.itemIds.map((itemId) =>
-      t(`about.proficiency.${level.id}.items.${itemId}`)
+const skillDomains = computed<SkillDomain[]>(() =>
+  domainConfig.map((domain) => ({
+    id: domain.id,
+    label: t(`about.domains.${domain.id}.label`),
+    dotClass: domain.dotClass,
+    items: domain.itemIds.map((itemId) =>
+      t(`about.domains.${domain.id}.items.${itemId}`)
     ),
   }))
 );
